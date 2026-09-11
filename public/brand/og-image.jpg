@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#07111F"/>
+  <rect x="100" y="100" width="80" height="80" rx="20" fill="#155EEF"/>
+  <text x="140" y="155" font-family="system-ui, sans-serif" font-weight="bold" font-size="48" fill="#FFFFFF" text-anchor="middle">H</text>
+  <text x="210" y="155" font-family="system-ui, sans-serif" font-weight="bold" font-size="44" fill="#FFFFFF">Hantalyze</text>
+  <text x="100" y="300" font-family="system-ui, sans-serif" font-weight="bold" font-size="52" fill="#FFFFFF">Software, Mobile Apps &amp; AI Solutions</text>
+  <text x="100" y="380" font-family="system-ui, sans-serif" font-weight="normal" font-size="28" fill="#94A3B8">Build. Automate. Analyze. Grow.</text>
+</svg>

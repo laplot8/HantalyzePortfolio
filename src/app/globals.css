@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FFFFFF;
+  --secondary-bg: #F8FAFC;
+  --soft-blue: #EFF6FF;
+  --primary-text: #0F172A;
+  --secondary-text: #475569;
+  --muted-text: #64748B;
+  --border: #E2E8F0;
+  --primary-blue: #155EEF;
+  --bright-blue: #2F80FF;
+  --cyan-accent: #38BDF8;
+  --deep-navy: #07111F;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--primary-text);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Focus ring styling */
+  *:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+  }
+
+  /* Text selection styling */
+  ::selection {
+    background-color: #DBEAFE;
+    color: var(--primary-text);
+  }
+}
+
+/* Typography Utility Classes */
+.text-display {
+  @apply font-bold tracking-tight text-primary-text text-[40px] leading-[1.1] sm:text-[56px] lg:text-[68px];
+}
+
+.text-h1 {
+  @apply font-bold tracking-tight text-primary-text text-[36px] leading-[1.15] sm:text-[48px] lg:text-[56px];
+}
+
+.text-h2 {
+  @apply font-bold tracking-tight text-primary-text text-[28px] leading-[1.2] sm:text-[36px] lg:text-[42px];
+}
+
+.text-h3 {
+  @apply font-semibold tracking-tight text-primary-text text-[20px] leading-[1.3] sm:text-[24px] lg:text-[28px];
+}
+
+.text-body-lg {
+  @apply text-[18px] leading-[1.6] text-secondary-text;
+}
+
+.text-body {
+  @apply text-[16px] leading-[1.6] text-secondary-text;
+}
+
+.text-small {
+  @apply text-[14px] leading-[1.5] text-muted-text;
+}
+
+.text-label {
+  @apply font-mono text-[12px] uppercase tracking-wider text-muted-text;
+}
+
+/* Motion & Transition Helper Utilities */
+.transition-smooth {
+  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Form Arrival Highlight Animation */
+@keyframes highlight-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 94, 239, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(21, 94, 239, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 94, 239, 0);
+  }
+}
+
+.animate-highlight {
+  animation: highlight-pulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Accessibility: Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
