@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, FolderKanban, Monitor, Smartphone, Bot } from "lucide-react";
+import { ProjectMockup } from "./project-mockup";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -26,38 +27,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Card hoverable className="bg-white flex flex-col justify-between group">
       <div>
         {/* Header Bar */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3">
           <Badge variant="blue" className="gap-1">
             {getCategoryIcon(project.category)}
             <span>{project.category}</span>
           </Badge>
-          <FolderKanban className="w-4 h-4 text-slate-400 group-hover:text-primary-blue transition-colors" />
+          <span className="text-xs font-mono text-emerald-600 font-medium">
+            Active System
+          </span>
         </div>
 
-        {/* Visual UI Frame Preview Placeholder */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 group-hover:border-blue-200 transition-colors">
-          <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 pb-2 border-b border-slate-200">
-            <span className="truncate">{project.slug}</span>
-            <span className="text-primary-blue font-semibold">Architecture Blueprint</span>
-          </div>
-          <div className="pt-3 pb-1 text-center">
-            <p className="text-xs font-semibold text-primary-text line-clamp-1">{project.shortTitle || project.title}</p>
-            <p className="text-[11px] text-muted-text mt-0.5">{project.technologies.slice(0, 3).join(" • ")}</p>
-          </div>
+        {/* High-Fidelity UI Mockup Component */}
+        <div className="mb-4">
+          <ProjectMockup slug={project.slug} variant="card" />
         </div>
 
         {/* Title & Summary */}
-        <h3 className="text-h3 text-xl mb-3 group-hover:text-primary-blue transition-colors">
+        <h3 className="text-h3 text-xl mb-2 group-hover:text-primary-blue transition-colors">
           {project.title}
         </h3>
-        <p className="text-body text-sm text-secondary-text leading-relaxed mb-6">
+        <p className="text-body text-sm text-secondary-text leading-relaxed mb-5">
           {project.summary}
         </p>
       </div>
 
       <div>
         {/* Tech Pills */}
-        <div className="flex flex-wrap gap-1.5 mb-6">
+        <div className="flex flex-wrap gap-1.5 mb-5">
           {project.technologies.map((tech) => (
             <span
               key={tech}
@@ -72,7 +68,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <Button
           href={`/work/${project.slug}`}
           variant="secondary"
-          className="w-full justify-between group-hover:border-primary-blue group-hover:text-primary-blue"
+          className="w-full justify-between group-hover:border-primary-blue group-hover:text-primary-blue font-semibold"
         >
           <span>Read Technical Case Study</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
