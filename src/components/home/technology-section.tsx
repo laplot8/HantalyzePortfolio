@@ -150,7 +150,7 @@ export function TechnologySection() {
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                   isSelected
                     ? "bg-primary-blue text-white shadow-card ring-2 ring-primary-blue/30"
-                    : "bg-white text-slate-700 border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300"
+                    : "liquid-glass-subtle text-slate-700 border-slate-200/80 hover:bg-white hover:border-slate-300"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -170,8 +170,11 @@ export function TechnologySection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-xl p-5 border border-slate-200/80 shadow-card hover:border-primary-blue hover:shadow-elevated transition-all flex flex-col justify-between group"
+                className="liquid-glass rounded-xl p-5 border-slate-200/80 shadow-card hover:border-primary-blue/60 hover:shadow-elevated transition-all flex flex-col justify-between group relative overflow-hidden"
               >
+                {/* Subtle Specular Top Highlight */}
+                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-blue/20 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity" />
+
                 <div className="space-y-3">
                   {/* Top Bar */}
                   <div className="flex items-center justify-between">

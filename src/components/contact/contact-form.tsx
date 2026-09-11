@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { Send, CheckCircle2, AlertCircle, Loader2, Mail, MessageSquare } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -77,6 +78,12 @@ export function ContactForm() {
       return;
     }
 
+    // Track inquiry submission attempt
+    trackEvent("contact_start", {
+      service: formData.service || "general",
+      has_company: Boolean(formData.company),
+    });
+
     // Call Server Action
     const result = await submitContactInquiry("client-ip", formData);
 
@@ -84,6 +91,9 @@ export function ContactForm() {
     setServerState(result);
 
     if (result.success) {
+      trackEvent("contact_success", {
+        service: formData.service || "general",
+      });
       setFormData({
         name: "",
         email: "",
@@ -109,7 +119,7 @@ export function ContactForm() {
   return (
     <Card
       id="project-inquiry-form"
-      className={`p-6 sm:p-10 shadow-elevated bg-white transition-all duration-300 ${
+      className={`p-6 sm:p-10 shadow-elevated transition-all duration-300 ${
         preselectedService ? "ring-2 ring-primary-blue/30 border-blue-200" : ""
       }`}
     >

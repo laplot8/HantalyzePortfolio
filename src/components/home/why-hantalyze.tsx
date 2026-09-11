@@ -103,9 +103,9 @@ export function WhyHantalyze() {
                 return (
                   <div
                     key={pillar.title}
-                    className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-start gap-3.5"
+                    className="p-4 rounded-xl liquid-glass-subtle border-slate-200/80 shadow-xs flex items-start gap-3.5 hover:shadow-card transition-all"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-blue-50 text-primary-blue flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <div className="w-9 h-9 rounded-lg bg-blue-50 text-primary-blue flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
@@ -124,8 +124,11 @@ export function WhyHantalyze() {
 
           {/* Right Column: Transparent Comparison Matrix */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-card space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="liquid-glass rounded-2xl border-slate-200/90 p-5 sm:p-6 shadow-card space-y-4 relative overflow-hidden">
+              {/* Specular Highlight Line */}
+              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-blue/30 to-transparent pointer-events-none" />
+
+              <div className="flex items-center justify-between pb-3 border-b border-slate-200/60">
                 <div>
                   <h4 className="text-base font-bold text-slate-900">
                     The Delivery Model Comparison

@@ -1,4 +1,4 @@
-﻿import { siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 
 export function constructMetadata({
   title,
@@ -47,6 +47,14 @@ export function constructMetadata({
       description,
       images: [image],
       creator: "@hantalyze",
+    },
+    manifest: "/site.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: [{ url: "/favicon.svg" }],
     },
     robots: {
       index: !noIndex,

@@ -169,14 +169,14 @@ export function ServicesSection() {
                     onClick={() => setActiveSlug(service.slug)}
                     className={`w-full text-left p-4 rounded-xl border transition-all flex items-start gap-4 ${
                       isSelected
-                        ? "bg-white border-primary-blue shadow-card ring-1 ring-primary-blue/20"
-                        : "bg-white/70 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                        ? "liquid-glass border-primary-blue/70 shadow-card ring-1 ring-primary-blue/20"
+                        : "liquid-glass-subtle border-slate-200/70 hover:bg-white hover:border-slate-300"
                     }`}
                   >
                     <div
                       className={`w-11 h-11 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
                         isSelected
-                          ? "bg-primary-blue text-white"
+                          ? "bg-primary-blue text-white shadow-xs"
                           : "bg-blue-50 text-primary-blue"
                       }`}
                     >
@@ -199,7 +199,7 @@ export function ServicesSection() {
                         {service.technologies.slice(0, 3).map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 text-[10px] font-mono bg-slate-100 text-slate-600 rounded"
+                            className="px-2 py-0.5 text-[10px] font-mono bg-slate-100/90 text-slate-600 rounded border border-slate-200/50"
                           >
                             {tech}
                           </span>
@@ -221,10 +221,13 @@ export function ServicesSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
-                className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-card space-y-6"
+                className="liquid-glass rounded-2xl border-slate-200/80 p-6 sm:p-8 shadow-card space-y-6 relative overflow-hidden"
               >
+                {/* Specular Highlight Line */}
+                <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-blue/30 to-transparent pointer-events-none" />
+
                 {/* Header with Title & Badge */}
-                <div className="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-100">
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-slate-200/60">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-lg bg-blue-50 text-primary-blue flex items-center justify-center">

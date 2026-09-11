@@ -1,0 +1,16 @@
+{
+  "name": "Hantalyze Software Solutions",
+  "short_name": "Hantalyze",
+  "description": "Software Engineering, Web & Mobile App Development Company in Pakistan",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#155EEF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

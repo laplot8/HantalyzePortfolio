@@ -24,7 +24,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   };
 
   return (
-    <Card hoverable className="bg-white flex flex-col justify-between group">
+    <Card hoverable className="flex flex-col justify-between group">
       <div>
         {/* Header Bar */}
         <div className="flex items-center justify-between mb-3">

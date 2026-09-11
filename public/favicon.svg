@@ -1,4 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="8" fill="#155EEF"/>
-  <text x="16" y="22" font-family="system-ui, sans-serif" font-weight="bold" font-size="18" fill="#FFFFFF" text-anchor="middle">H</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hantalyze-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#155EEF" />
+      <stop offset="60%" stop-color="#0086C9" />
+      <stop offset="100%" stop-color="#06AED4" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Squircle Backdrop -->
+  <rect width="100" height="100" rx="24" fill="url(#hantalyze-grad)" />
+  <!-- Authentic Hantalyze Circuit-Bridge Symbol -->
+  <!-- Left Column -->
+  <path d="M22 20L38 28V72L22 80V20Z" fill="#FFFFFF" fill-opacity="0.96" />
+  <!-- Right Column -->
+  <path d="M78 20L62 28V72L78 80V20Z" fill="#FFFFFF" fill-opacity="0.96" />
+  <!-- Top Circuit Bridge -->
+  <path d="M38 43H47L55 35H62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="58" y="31" width="8" height="8" rx="2" fill="#FFFFFF" />
+  <!-- Bottom Circuit Bridge -->
+  <path d="M62 57H53L45 65H38" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="34" y="61" width="8" height="8" rx="2" fill="#FFFFFF" />
+  <!-- Central Data Flow Line -->
+  <path d="M38 50H62" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.75" />
 </svg>

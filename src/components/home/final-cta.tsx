@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -12,13 +12,17 @@ export function FinalCTA() {
 
   return (
     <section className="bg-slate-950 text-white py-20 sm:py-28 relative overflow-hidden border-t border-slate-800">
+      {/* Specular Edge Refraction Line */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" />
+
       {/* Dynamic Radial Mesh Lighting */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(37,99,235,0.3),rgba(255,255,255,0))] pointer-events-none" />
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(37,99,235,0.35),rgba(255,255,255,0))] pointer-events-none" />
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-cyan-500/15 rounded-full blur-3xl pointer-events-none animate-fluid-1" />
+      <div className="absolute bottom-0 right-10 w-[400px] h-[300px] bg-blue-600/15 rounded-full blur-3xl pointer-events-none animate-fluid-2" />
 
       <Container className="relative z-10 text-center max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono mb-6">
-          <Sparkles className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-dark border border-blue-500/30 text-cyan-300 text-xs font-mono mb-6 shadow-xs">
+          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
           <span>Start With a Clear Scope</span>
         </div>
 

@@ -121,7 +121,7 @@ export function ProcessSection() {
                 className={`p-3 rounded-xl text-left border transition-all flex flex-col justify-between ${
                   isSelected
                     ? "bg-primary-blue text-white border-primary-blue shadow-card ring-2 ring-primary-blue/30"
-                    : "bg-slate-50 border-slate-200/80 text-slate-800 hover:bg-slate-100 hover:border-slate-300"
+                    : "liquid-glass-subtle border-slate-200/80 text-slate-800 hover:bg-white hover:border-slate-300"
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -142,8 +142,11 @@ export function ProcessSection() {
           })}
         </div>
 
-        {/* Focused Phase Deep Dive Canvas */}
-        <div className="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white border border-slate-800 shadow-xl">
+        {/* Focused Phase Deep Dive Canvas with Liquid Glass Dark Surface */}
+        <div className="liquid-glass-dark rounded-2xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
+          {/* Specular Edge Refraction Line */}
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent pointer-events-none" />
+
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedStep}

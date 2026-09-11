@@ -10,7 +10,9 @@ export function AISection() {
   return (
     <MotionSection variant="white">
       <Container>
-        <div className="bg-gradient-to-r from-blue-50/80 via-slate-50 to-blue-50/80 border border-blue-100 rounded-card p-8 sm:p-12 shadow-card">
+        <div className="liquid-glass border border-blue-200/70 rounded-card p-8 sm:p-12 shadow-card relative overflow-hidden">
+          {/* Specular Highlight Line */}
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary-blue/30 to-transparent pointer-events-none" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Column: Content */}
             <div className="lg:col-span-6 space-y-6">

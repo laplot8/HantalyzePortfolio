@@ -120,8 +120,8 @@ export function requirePermission(role: Role, action: Action) {
     <Section variant="white" spacing="none" className="pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden relative">
       {/* Background Architectural Grid & Subtle Radial Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none -z-10">
-        <div className="absolute top-[-8%] left-[10%] w-[540px] h-[540px] bg-blue-100/50 rounded-full blur-3xl opacity-70" />
-        <div className="absolute top-[18%] right-[8%] w-[480px] h-[480px] bg-cyan-100/40 rounded-full blur-3xl opacity-60" />
+        <div className="absolute top-[-10%] left-[8%] w-[580px] h-[580px] bg-blue-100/60 rounded-full blur-3xl opacity-70 animate-fluid-1" />
+        <div className="absolute top-[16%] right-[6%] w-[500px] h-[500px] bg-cyan-100/50 rounded-full blur-3xl opacity-60 animate-fluid-2" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-50" />
       </div>
 
@@ -208,11 +208,14 @@ export function requirePermission(role: Role, action: Action) {
 
           {/* Right Column: Dual-Mode Interactive Product & Architecture Canvas */}
           <div className="lg:col-span-6 relative">
-            {/* Ambient Lighting Behind Frame */}
-            <div className="absolute -inset-3 bg-gradient-to-tr from-blue-600/15 via-cyan-400/15 to-indigo-600/15 rounded-3xl blur-2xl -z-10" />
+            {/* Ambient Fluid Glow Behind Frame */}
+            <div className="absolute -inset-3 bg-gradient-to-tr from-blue-600/25 via-cyan-400/20 to-indigo-600/20 rounded-3xl blur-2xl -z-10 opacity-75" />
 
-            {/* Main Container Card */}
-            <div className="bg-slate-950 text-white border border-slate-800/90 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4">
+            {/* Main Container Card with Liquid Glass Dark Material */}
+            <div className="liquid-glass-dark text-white rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4 relative overflow-hidden">
+              {/* Specular Edge Refraction Line */}
+              <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" />
+
               {/* Card Window Header */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-800/90 text-xs">
                 <div className="flex items-center gap-2">

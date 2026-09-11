@@ -10,6 +10,8 @@ export interface ContactFormState {
   errors?: Record<string, string>;
 }
 
+import { headers } from "next/headers";
+
 // Utility to sanitize strings for email headers to prevent CRLF injection
 function sanitizeHeader(str: string): string {
   return str.replace(/[\r\n]/g, "").trim();
@@ -20,8 +22,14 @@ export async function submitContactInquiry(
   formData: ContactFormData
 ): Promise<ContactFormState> {
   try {
+    const headerList = headers();
+    const forwardedFor = headerList.get("x-forwarded-for");
+    const resolvedIp = forwardedFor
+      ? forwardedFor.split(",")[0].trim()
+      : headerList.get("x-real-ip") || clientIp || "127.0.0.1";
+
     // 1. Rate Limiting Check
-    const allowed = await defaultRateLimiter.isAllowed(clientIp);
+    const allowed = await defaultRateLimiter.isAllowed(resolvedIp);
     if (!allowed) {
       return {
         success: false,

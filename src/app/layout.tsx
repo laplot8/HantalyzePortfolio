@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import "@/app/globals.css";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { constructMetadata } from "@/lib/metadata";
