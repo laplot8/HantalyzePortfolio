@@ -38,8 +38,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* High-Fidelity UI Mockup Component */}
-        <div className="mb-4">
-          <ProjectMockup slug={project.slug} variant="card" />
+        <div className="mb-4 overflow-hidden rounded-xl">
+          <div className="transition-transform duration-300 ease-out group-hover:scale-[1.015]">
+            <ProjectMockup slug={project.slug} variant="card" />
+          </div>
         </div>
 
         {/* Title & Summary */}

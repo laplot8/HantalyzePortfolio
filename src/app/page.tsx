@@ -124,9 +124,7 @@ export default function HomePage() {
             </p>
           </div>
         </FadeUp>
-        <FadeUp delay={0.1}>
-          <ServiceList />
-        </FadeUp>
+        <ServiceList />
       </section>
 
       {/* 04 — Process / Approach */}
@@ -149,9 +147,7 @@ export default function HomePage() {
               </Link>
             </div>
           </FadeUp>
-          <FadeUp delay={0.1}>
-            <ProcessList />
-          </FadeUp>
+          <ProcessList />
         </div>
       </section>
 

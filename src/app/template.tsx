@@ -1,9 +1,19 @@
-﻿import React from "react";
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { pageTransitionVariants } from "@/lib/motion";
 
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full flex-1 flex flex-col animate-fade-in">
+    <motion.div
+      variants={pageTransitionVariants}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      className="w-full flex-1 flex flex-col"
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

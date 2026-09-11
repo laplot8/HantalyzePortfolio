@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { mainNavItems, primaryCta } from "@/content/navigation";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -65,7 +66,11 @@ export function Header() {
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-1 left-3.5 right-3.5 h-0.5 bg-primary-blue rounded-full" />
+                    <motion.span
+                      layoutId="activeNavIndicator"
+                      className="absolute bottom-1 left-3.5 right-3.5 h-0.5 bg-primary-blue rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
                   )}
                 </Link>
               );
