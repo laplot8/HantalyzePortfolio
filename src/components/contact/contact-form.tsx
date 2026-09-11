@@ -119,7 +119,7 @@ export function ContactForm() {
   return (
     <Card
       id="project-inquiry-form"
-      className={`p-6 sm:p-10 shadow-elevated transition-all duration-300 ${
+      className={`liquid-glass-subtle rounded-2xl p-6 sm:p-10 shadow-elevated transition-all duration-300 ${
         preselectedService ? "ring-2 ring-primary-blue/30 border-blue-200" : ""
       }`}
     >

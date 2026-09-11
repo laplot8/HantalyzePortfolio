@@ -1,52 +1,48 @@
 import React from "react";
+import Link from "next/link";
 import { constructMetadata } from "@/lib/metadata";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Home, Globe, FolderKanban, Mail } from "lucide-react";
+import { ArrowUpRight, Home, Compass, FolderKanban, Mail } from "lucide-react";
 
 export const metadata = constructMetadata({
-  title: "Page Not Found (404)",
+  title: "404 — Page Not Found",
+  description: "The page you are looking for does not exist or has been moved.",
   noIndex: true,
 });
 
 export default function NotFound() {
   return (
-    <Section variant="white" spacing="large" className="min-h-[70vh] flex items-center">
-      <Container className="text-center max-w-xl mx-auto space-y-6">
-        <Badge variant="blue" className="font-mono">
-          404 Error • Resource Missing
-        </Badge>
+    <section className="wrap section-space min-h-[75vh] flex flex-col justify-center">
+      <div className="max-w-2xl space-y-6">
+        <span className="eyebrow">404 / Page Not Found</span>
 
-        <h1 className="text-h1">That page isn&apos;t here.</h1>
+        <h1 className="display text-primary-text">
+          Lost in the <br />
+          <span className="serif">architecture.</span>
+        </h1>
 
-        <p className="text-body-lg text-secondary-text leading-relaxed">
-          The requested page could not be located. It may have moved, or the web address may be mistyped.
+        <p className="text-lg text-secondary-text leading-relaxed max-w-lg">
+          The requested route doesn&apos;t exist or may have been relocated. Let&apos;s get you back on track.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3 pt-4">
-          <Button href="/" variant="primary" className="gap-2">
+        <div className="pt-4 flex flex-wrap items-center gap-4">
+          <Link href="/" className="studio-button">
             <Home className="w-4 h-4" />
-            <span>Return Home</span>
-          </Button>
+            <span>Return to Homepage</span>
+          </Link>
 
-          <Button href="/services" variant="secondary" className="gap-2">
-            <Globe className="w-4 h-4" />
-            <span>Explore Services</span>
-          </Button>
+          <Link href="/work" className="text-link">
+            Explore Work <ArrowUpRight size={18} />
+          </Link>
 
-          <Button href="/work" variant="secondary" className="gap-2">
-            <FolderKanban className="w-4 h-4" />
-            <span>View Work</span>
-          </Button>
+          <Link href="/services" className="text-link">
+            Services <ArrowUpRight size={18} />
+          </Link>
 
-          <Button href="/contact" variant="ghost" className="gap-2">
-            <Mail className="w-4 h-4" />
-            <span>Contact Us</span>
-          </Button>
+          <Link href="/contact" className="text-link">
+            Contact <ArrowUpRight size={18} />
+          </Link>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }
