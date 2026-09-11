@@ -1,11 +1,10 @@
-"use client";
+﻿"use client";
 
 import React from "react";
-import { motion, HTMLMotionProps } from "framer-motion";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { fadeUpVariants } from "@/lib/motion";
 
-interface MotionSectionProps extends HTMLMotionProps<"section"> {
+interface MotionSectionProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
   variant?: "white" | "secondary" | "soft-blue" | "navy";
@@ -36,16 +35,19 @@ export function MotionSection({
   };
 
   return (
-    <motion.section
+    <section
       id={id}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={fadeUpVariants}
       className={cn(variantClasses[variant], spacingClasses[spacing], className)}
       {...props}
     >
-      {children}
-    </motion.section>
+      <motion.div
+        initial={{ opacity: 0.9, y: 6 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "100px" }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {children}
+      </motion.div>
+    </section>
   );
 }

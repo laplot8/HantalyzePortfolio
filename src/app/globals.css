@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -11,9 +11,9 @@
   --muted-text: #64748B;
   --border: #E2E8F0;
   --primary-blue: #155EEF;
-  --bright-blue: #2F80FF;
-  --cyan-accent: #38BDF8;
-  --deep-navy: #07111F;
+  --bright-blue: #2563EB;
+  --cyan-accent: #06B6D4;
+  --deep-navy: #0B132B;
 }
 
 @layer base {
@@ -25,65 +25,85 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     background-color: var(--background);
     color: var(--primary-text);
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Focus ring styling */
+  /* Focus ring styling for keyboard navigation accessibility */
   *:focus-visible {
     outline: 2px solid var(--primary-blue);
     outline-offset: 2px;
   }
 
-  /* Text selection styling */
+  /* Premium text selection */
   ::selection {
     background-color: #DBEAFE;
-    color: var(--primary-text);
+    color: #1E3A8A;
   }
 }
 
-/* Typography Utility Classes */
+/* Refined Typography Scale without color locking */
 .text-display {
-  @apply font-bold tracking-tight text-primary-text text-[40px] leading-[1.1] sm:text-[56px] lg:text-[68px];
+  @apply font-bold tracking-tight text-[38px] leading-[1.08] sm:text-[54px] lg:text-[66px];
+  letter-spacing: -0.035em;
 }
 
 .text-h1 {
-  @apply font-bold tracking-tight text-primary-text text-[36px] leading-[1.15] sm:text-[48px] lg:text-[56px];
+  @apply font-bold tracking-tight text-[32px] leading-[1.15] sm:text-[44px] lg:text-[52px];
+  letter-spacing: -0.03em;
 }
 
 .text-h2 {
-  @apply font-bold tracking-tight text-primary-text text-[28px] leading-[1.2] sm:text-[36px] lg:text-[42px];
+  @apply font-bold tracking-tight text-[26px] leading-[1.2] sm:text-[34px] lg:text-[40px];
+  letter-spacing: -0.025em;
 }
 
 .text-h3 {
-  @apply font-semibold tracking-tight text-primary-text text-[20px] leading-[1.3] sm:text-[24px] lg:text-[28px];
+  @apply font-semibold tracking-tight text-[19px] leading-[1.3] sm:text-[22px] lg:text-[26px];
+  letter-spacing: -0.02em;
 }
 
 .text-body-lg {
-  @apply text-[18px] leading-[1.6] text-secondary-text;
+  @apply text-[17px] sm:text-[18px] leading-[1.65] font-normal;
 }
 
 .text-body {
-  @apply text-[16px] leading-[1.6] text-secondary-text;
+  @apply text-[15px] sm:text-[16px] leading-[1.6] font-normal;
 }
 
 .text-small {
-  @apply text-[14px] leading-[1.5] text-muted-text;
+  @apply text-[13px] sm:text-[14px] leading-[1.5];
 }
 
 .text-label {
-  @apply font-mono text-[12px] uppercase tracking-wider text-muted-text;
+  @apply font-mono text-[11px] sm:text-[12px] uppercase tracking-wider font-medium;
 }
 
-/* Motion & Transition Helper Utilities */
+/* Glassmorphism & Visual Accents */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.glass-panel-dark {
+  background: rgba(11, 19, 43, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth Interactive Micro-transitions */
 .transition-smooth {
   transition-property: color, background-color, border-color, transform, box-shadow, opacity;
-  transition-duration: 250ms;
+  transition-duration: 220ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -104,7 +124,7 @@
   animation: highlight-pulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1;
 }
 
-/* Accessibility: Reduced Motion Overrides */
+/* Accessibility: Strict Reduced Motion Overrides */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

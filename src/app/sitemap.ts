@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+﻿import { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { projectsData } from "@/content/projects";
 
@@ -27,17 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: currentDate,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.8 : 0.7,
+    priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.9 : 0.7,
   }));
 
-  // Add only verified public projects (excluding development placeholders)
-  const verifiedProjects = projectsData.filter((p) => !p.isDevelopmentPlaceholder);
-
-  const projectEntries: MetadataRoute.Sitemap = verifiedProjects.map((project) => ({
+  // Add all public case study pages
+  const projectEntries: MetadataRoute.Sitemap = projectsData.map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
     lastModified: currentDate,
     changeFrequency: "monthly",
-    priority: 0.6,
+    priority: 0.8,
   }));
 
   return [...staticEntries, ...projectEntries];

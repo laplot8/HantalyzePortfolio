@@ -1,9 +1,9 @@
-import { siteConfig } from "@/config/site";
+﻿import { siteConfig } from "@/config/site";
 
 export function constructMetadata({
   title,
   description = siteConfig.description,
-  image = "/brand/og-image.jpg",
+  image = "/brand/og-image.png",
   path = "",
   noIndex = false,
 }: {
@@ -58,3 +58,4 @@ export function constructMetadata({
     },
   };
 }
+
