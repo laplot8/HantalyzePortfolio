@@ -14,15 +14,15 @@ export function Container({
   ...props
 }: ContainerProps) {
   const sizeClasses = {
-    default: "max-w-7xl",
+    default: "max-w-[1320px]",
     narrow: "max-w-4xl",
-    wide: "max-w-[1400px]",
+    wide: "max-w-[1440px]",
   };
 
   return (
     <div
       className={cn(
-        "mx-auto w-full px-5 sm:px-8 lg:px-10",
+        "mx-auto w-full px-[clamp(1.25rem,5vw,4rem)]",
         sizeClasses[size],
         className
       )}

@@ -26,9 +26,9 @@ export function Section({
 
   const spacingClasses = {
     none: "py-0",
-    compact: "py-12 lg:py-16",
-    default: "py-16 sm:py-20 lg:py-24",
-    large: "py-20 sm:py-28 lg:py-32",
+    compact: "py-10 lg:py-14",
+    default: "py-14 sm:py-16 lg:py-20",
+    large: "py-16 sm:py-20 lg:py-24",
   };
 
   return (
