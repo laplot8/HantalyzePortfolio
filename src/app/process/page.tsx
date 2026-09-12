@@ -212,7 +212,7 @@ export default function ProcessPage() {
       </Section>
 
       {/* What We Need From You Section */}
-      <Section variant="white" id="client-readiness">
+      <Section variant="soft-blue" id="client-readiness">
         <Container>
           <SectionHeading
             label="Client Readiness"
@@ -224,7 +224,7 @@ export default function ProcessPage() {
             {clientReadiness.map((item) => {
               const Icon = item.icon;
               return (
-                <Card key={item.title} className="bg-slate-50 border-slate-200 p-6 space-y-3">
+                <Card key={item.title} className="bg-white border-blue-100/80 p-6 space-y-3 shadow-subtle">
                   <div className="w-10 h-10 rounded-lg bg-blue-50 text-primary-blue flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>

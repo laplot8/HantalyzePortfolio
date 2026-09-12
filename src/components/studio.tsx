@@ -42,29 +42,31 @@ export function Intro({
 
 export function Closing({ service }: { service?: string }) {
   return (
-    <section className="closing wrap">
-      <span className="eyebrow">The next chapter starts with a conversation</span>
-      <div>
-        <h2>
-          Something in mind?
-          <br />
-          <span className="serif">Let’s make it real.</span>
-        </h2>
-        <motion.div
-          whileHover={{ scale: 1.08, rotate: -10 }}
-          whileTap={{ scale: 0.95 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-        >
-          <Link
-            className="round-link"
-            href={service ? `/contact?service=${service}` : "/contact"}
-            aria-label="Start a project"
+    <section className="closing section-navy">
+      <div className="wrap">
+        <span className="eyebrow">The next chapter starts with a conversation</span>
+        <div>
+          <h2>
+            Something in mind?
+            <br />
+            <span className="serif">Let’s make it real.</span>
+          </h2>
+          <motion.div
+            whileHover={{ scale: 1.08, rotate: -10 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
           >
-            <ArrowUpRight size={24} />
-          </Link>
-        </motion.div>
+            <Link
+              className="round-link"
+              href={service ? `/contact?service=${service}` : "/contact"}
+              aria-label="Start a project"
+            >
+              <ArrowUpRight size={24} />
+            </Link>
+          </motion.div>
+        </div>
+        <p>A new product, a better platform, or a problem worth solving.</p>
       </div>
-      <p>A new product, a better platform, or a problem worth solving.</p>
     </section>
   );
 }
@@ -121,23 +123,21 @@ export const stages = [
 
 export function ProcessList({ full = false }: { full?: boolean }) {
   return (
-    <div className="process-list">
+    <div className="timeline-list">
       {stages.map((s, i) => (
         <motion.div
-          className="process-row group"
+          className="timeline-row"
           key={s[0]}
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-20px" }}
-          transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="eyebrow">
-            0{i + 1} / {s[0]}
-          </span>
-          <div>
-            <h3 className="group-hover:text-primary-blue transition-colors duration-200">
-              {s[1]}
-            </h3>
+          <div className="timeline-node">
+            <div className="timeline-node-dot">0{i + 1}</div>
+          </div>
+          <div className="timeline-content">
+            <h3>{s[1]}</h3>
             <p>{s[2]}</p>
             {full && (
               <p className="deliverable">

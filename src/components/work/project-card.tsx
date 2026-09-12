@@ -7,32 +7,49 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, FolderKanban, Monitor, Smartphone, Bot } from "lucide-react";
 import { ProjectMockup } from "./project-mockup";
 
+import { cn } from "@/lib/utils";
+
 interface ProjectCardProps {
   project: ProjectItem;
+  dark?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, dark = false }: ProjectCardProps) {
   const getCategoryIcon = (category: ProjectItem["category"]) => {
     switch (category) {
       case "Mobile App":
-        return <Smartphone className="w-4 h-4 text-primary-blue" />;
+        return <Smartphone className={cn("w-4 h-4", dark ? "text-cyan-accent" : "text-primary-blue")} />;
       case "AI & Automation":
-        return <Bot className="w-4 h-4 text-primary-blue" />;
+        return <Bot className={cn("w-4 h-4", dark ? "text-cyan-accent" : "text-primary-blue")} />;
       default:
-        return <Monitor className="w-4 h-4 text-primary-blue" />;
+        return <Monitor className={cn("w-4 h-4", dark ? "text-cyan-accent" : "text-primary-blue")} />;
     }
   };
 
   return (
-    <Card hoverable className="flex flex-col justify-between group">
+    <Card
+      hoverable
+      className={cn(
+        "flex flex-col justify-between group",
+        dark && "bg-white/5 border-white/10 text-white hover:border-blue-400/40"
+      )}
+    >
       <div>
         {/* Header Bar */}
         <div className="flex items-center justify-between mb-3">
-          <Badge variant="blue" className="gap-1">
+          <Badge
+            variant={dark ? "dark" : "blue"}
+            className={cn("gap-1", dark && "bg-blue-500/15 text-blue-300 border-blue-500/25")}
+          >
             {getCategoryIcon(project.category)}
             <span>{project.category}</span>
           </Badge>
-          <span className="text-xs font-mono text-emerald-600 font-medium">
+          <span
+            className={cn(
+              "text-xs font-mono font-medium",
+              dark ? "text-emerald-400" : "text-emerald-600"
+            )}
+          >
             Active System
           </span>
         </div>
@@ -45,10 +62,22 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* Title & Summary */}
-        <h3 className="text-h3 text-xl mb-2 group-hover:text-primary-blue transition-colors">
+        <h3
+          className={cn(
+            "text-h3 text-xl mb-2 transition-colors",
+            dark
+              ? "text-white group-hover:text-blue-400"
+              : "text-primary-text group-hover:text-primary-blue"
+          )}
+        >
           {project.title}
         </h3>
-        <p className="text-body text-sm text-secondary-text leading-relaxed mb-5">
+        <p
+          className={cn(
+            "text-body text-sm leading-relaxed mb-5",
+            dark ? "text-white/60" : "text-secondary-text"
+          )}
+        >
           {project.summary}
         </p>
       </div>
@@ -59,7 +88,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.technologies.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-0.5 text-xs font-mono bg-slate-100 text-slate-600 rounded-md"
+              className={cn(
+                "px-2.5 py-0.5 text-xs font-mono rounded-md",
+                dark ? "bg-white/10 text-white/70" : "bg-slate-100 text-slate-600"
+              )}
             >
               {tech}
             </span>
@@ -70,7 +102,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <Button
           href={`/work/${project.slug}`}
           variant="secondary"
-          className="w-full justify-between group-hover:border-primary-blue group-hover:text-primary-blue font-semibold"
+          className={cn(
+            "w-full justify-between font-semibold",
+            dark
+              ? "bg-white/5 border-white/15 text-white/80 hover:border-blue-400 hover:text-blue-400 hover:bg-white/10"
+              : "group-hover:border-primary-blue group-hover:text-primary-blue"
+          )}
         >
           <span>Read Technical Case Study</span>
           <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

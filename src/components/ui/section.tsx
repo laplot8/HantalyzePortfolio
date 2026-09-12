@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
-  variant?: "white" | "secondary" | "soft-blue" | "navy";
+  variant?: "white" | "secondary" | "soft-blue" | "navy" | "dark-navy" | "dark-ink";
   spacing?: "default" | "compact" | "large" | "none";
   id?: string;
 }
@@ -22,6 +22,8 @@ export function Section({
     secondary: "bg-secondary-bg text-primary-text",
     "soft-blue": "bg-soft-blue text-primary-text",
     navy: "bg-deep-navy text-white",
+    "dark-navy": "section-navy",
+    "dark-ink": "section-ink",
   };
 
   const spacingClasses = {

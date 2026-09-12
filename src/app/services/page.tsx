@@ -95,12 +95,13 @@ export default function ServicesPage() {
       </Section>
 
       {/* Primary Services Grid */}
-      <Section variant="secondary" id="primary-services">
+      <Section variant="dark-navy" id="primary-services">
         <Container>
           <SectionHeading
             label="Core Services"
             title="Primary Software & Digital Offerings"
             description="Explore our five core engineering discipline areas tailored to solve specific business workflow challenges."
+            dark
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -110,28 +111,28 @@ export default function ServicesPage() {
                 <Card
                   key={service.slug}
                   hoverable
-                  className="bg-white flex flex-col justify-between group"
+                  className="bg-white/5 border-white/10 text-white flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-primary-blue flex items-center justify-center mb-6 group-hover:bg-primary-blue group-hover:text-white transition-colors duration-200">
+                    <div className="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-6 group-hover:bg-primary-blue group-hover:text-white transition-colors duration-200">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-h3 text-xl mb-3">{service.title}</h3>
-                    <p className="text-body text-sm text-secondary-text mb-6 leading-relaxed">
+                    <h3 className="text-h3 text-xl mb-3 text-white">{service.title}</h3>
+                    <p className="text-body text-sm text-white/55 mb-6 leading-relaxed">
                       {service.shortDescription}
                     </p>
 
-                    <div className="space-y-2 mb-6 pt-4 border-t border-slate-100">
-                      <h4 className="text-xs font-mono uppercase text-muted-text font-semibold">
+                    <div className="space-y-2 mb-6 pt-4 border-t border-white/10">
+                      <h4 className="text-xs font-mono uppercase text-white/30 font-semibold">
                         Key Capabilities
                       </h4>
                       <ul className="space-y-1.5">
                         {service.capabilities.map((cap) => (
                           <li
                             key={cap.title}
-                            className="text-xs text-secondary-text flex items-center gap-2"
+                            className="text-xs text-white/50 flex items-center gap-2"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary-blue flex-shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
                             <span>{cap.title}</span>
                           </li>
                         ))}
@@ -144,7 +145,7 @@ export default function ServicesPage() {
                       {service.technologies.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 text-xs font-mono bg-slate-100 text-slate-600 rounded"
+                          className="px-2 py-0.5 text-xs font-mono bg-white/10 text-white/50 rounded"
                         >
                           {tech}
                         </span>
@@ -154,7 +155,7 @@ export default function ServicesPage() {
                     <Button
                       href={`/services/${service.slug}`}
                       variant="secondary"
-                      className="w-full justify-between group-hover:border-primary-blue group-hover:text-primary-blue"
+                      className="w-full justify-between border-white/15 text-white/70 hover:border-blue-400 hover:text-blue-400"
                     >
                       <span>Explore Service Details</span>
                       <ArrowRight className="w-4 h-4" />

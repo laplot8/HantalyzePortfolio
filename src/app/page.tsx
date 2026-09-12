@@ -60,7 +60,7 @@ export default function HomePage() {
       </section>
 
       {/* 02 — Work */}
-      <section className="work-section section-space">
+      <section className="work-section section-navy section-space">
         <div className="wrap">
           <FadeUp>
             <div className="section-title">
@@ -152,26 +152,28 @@ export default function HomePage() {
       </section>
 
       {/* 05 — Principle Band */}
-      <FadeUp>
-        <section className="wrap principle-band">
-          <span className="eyebrow">The details make the difference</span>
-          <p>
-            Clarity. Craft. <span className="serif">Care.</span>
-          </p>
-          <span>
-            In the interface.
-            <br />
-            In the code.
-            <br />
-            In the way we work.
-          </span>
-        </section>
-      </FadeUp>
+      <section className="principle-band-wrapper section-ink">
+        <div className="wrap">
+          <FadeUp>
+            <div className="principle-band">
+              <span className="eyebrow">The details make the difference</span>
+              <p>
+                Clarity. Craft. <span className="serif">Care.</span>
+              </p>
+              <span>
+                In the interface.
+                <br />
+                In the code.
+                <br />
+                In the way we work.
+              </span>
+            </div>
+          </FadeUp>
+        </div>
+      </section>
 
       {/* Closing CTA */}
-      <FadeUp>
-        <Closing />
-      </FadeUp>
+      <Closing />
     </>
   );
 }

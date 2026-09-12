@@ -188,24 +188,24 @@ export default function AboutPage() {
       </Section>
 
       {/* Remote-First Section */}
-      <Section variant="soft-blue" id="remote-first">
+      <Section variant="dark-navy" id="remote-first">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Badge variant="blue" className="gap-1">
+            <Badge variant="blue" className="gap-1 bg-blue-500/15 text-blue-300 border-blue-500/20">
               <Globe2 className="w-3.5 h-3.5" /> Digital Collaboration
             </Badge>
-            <h2 className="text-h2">Remote-First by Design</h2>
-            <p className="text-body-lg text-secondary-text leading-relaxed">
+            <h2 className="text-h2 text-white">Remote-First by Design</h2>
+            <p className="text-body-lg leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>
               Hantalyze operates remotely and collaborates digitally with clients across Pakistan and international markets. By maintaining a remote-first model, we eliminate unnecessary physical office overhead and invest directly into top engineering talent, continuous integration tooling, and responsive communication.
             </p>
-            <div className="pt-2 flex flex-wrap justify-center gap-3 font-mono text-xs text-primary-blue font-semibold">
-              <span className="bg-white px-3 py-1.5 rounded-full border border-blue-100 shadow-subtle">
-                Async & Sync Communication
+            <div className="pt-2 flex flex-wrap justify-center gap-3 font-mono text-xs text-blue-300 font-semibold">
+              <span className="bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                Async &amp; Sync Communication
               </span>
-              <span className="bg-white px-3 py-1.5 rounded-full border border-blue-100 shadow-subtle">
-                GitHub & Staging Previews
+              <span className="bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                GitHub &amp; Staging Previews
               </span>
-              <span className="bg-white px-3 py-1.5 rounded-full border border-blue-100 shadow-subtle">
+              <span className="bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
                 Weekly Sprint Reviews
               </span>
             </div>
