@@ -63,7 +63,7 @@ export function Button({
       );
     }
     return (
-      <Link href={href} className={combinedClasses}>
+      <Link href={href} prefetch={true} className={combinedClasses}>
         {children}
       </Link>
     );

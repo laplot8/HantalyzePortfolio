@@ -56,8 +56,8 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: motionTokens.duration.fast }}
-          className="fixed inset-0 z-50 lg:hidden bg-slate-950/60 backdrop-blur-sm"
+          transition={{ duration: 0.15 }}
+          className="fixed inset-0 z-50 lg:hidden bg-slate-950/50"
           onClick={onClose}
         >
           <motion.div
@@ -65,10 +65,10 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{
-              duration: motionTokens.duration.normal,
-              ease: motionTokens.ease,
+              duration: 0.18,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto border-l border-slate-200"
+            className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto border-l border-slate-200 will-change-transform"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -101,6 +101,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={true}
                       onClick={onClose}
                       className={`flex items-center justify-between px-4 py-3 text-base font-medium rounded-xl transition-all duration-200 ${
                         isActive

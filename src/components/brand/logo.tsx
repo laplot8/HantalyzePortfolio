@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -127,7 +127,7 @@ export function Logo({
 
   if (href) {
     return (
-      <Link href={href} className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 rounded-xl">
+      <Link href={href} prefetch={true} className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 rounded-xl">
         {content}
       </Link>
     );

@@ -58,6 +58,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                     isActive
                       ? "text-primary-blue bg-blue-50/80 font-semibold"
