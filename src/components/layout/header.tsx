@@ -38,8 +38,8 @@ export function Header() {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-white/85 backdrop-blur-lg border-b border-slate-200/80 shadow-subtle py-3"
-            : "bg-white/95 backdrop-blur-sm border-b border-border py-4"
+            ? "bg-white/85 backdrop-blur-lg border-b border-slate-200/80 shadow-subtle py-2.5"
+            : "bg-white/95 backdrop-blur-sm border-b border-border py-3"
         }`}
       >
         <Container className="flex items-center justify-between">
