@@ -52,39 +52,36 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Lower Section (Bottom row + Disciplines) */}
-      <div className="hero-lower">
-        {/* Bottom Row */}
-        <motion.div
-          className="hero-bottom"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.22 }}
-        >
-          <a href="#explore" className="scroll-cue" aria-label="Explore our approach">
-            <ArrowDown size={18} />
-          </a>
-          <p>
-            We turn complex challenges into thoughtful websites, software and digital experiences.
-            Beautiful to use. Built to move your business forward.
-          </p>
-          <Link href="/contact" className="studio-button">
-            <span>Start a project</span>
-            <ArrowUpRight size={18} />
-          </Link>
-        </motion.div>
+      {/* Bottom Row */}
+      <motion.div
+        className="hero-bottom"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
+      >
+        <a href="#explore" className="scroll-cue" aria-label="Explore our approach">
+          <ArrowDown size={20} />
+        </a>
+        <p>
+          We turn complex challenges into thoughtful websites, software and digital experiences.
+          Beautiful to use. Built to move your business forward.
+        </p>
+        <Link href="/contact" className="studio-button">
+          <span>Start a project</span>
+          <ArrowUpRight size={19} />
+        </Link>
+      </motion.div>
 
-        {/* Disciplines Bar */}
-        <motion.div
-          className="hero-disciplines"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
-        >
-          <span>Strategy meets craft. Design meets engineering.</span>
-          <span>Web · Mobile · Software · AI</span>
-        </motion.div>
-      </div>
+      {/* Disciplines Bar */}
+      <motion.div
+        className="hero-disciplines"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.38 }}
+      >
+        <span>Strategy meets craft. Design meets engineering.</span>
+        <span>Web · Mobile · Software · AI</span>
+      </motion.div>
     </section>
   );
 }
