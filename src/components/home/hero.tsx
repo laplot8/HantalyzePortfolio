@@ -7,21 +7,6 @@ import { motion } from "framer-motion";
 export function Hero() {
   return (
     <section className="studio-hero wrap">
-      {/* Topline Eyebrows */}
-      <motion.div
-        className="hero-topline"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <span className="eyebrow">
-          <i /> Independent software &amp; digital studio
-        </span>
-        <span className="eyebrow hero-location">
-          Based in Pakistan. Building beyond borders.
-        </span>
-      </motion.div>
-
       {/* Main Composition */}
       <div className="hero-composition">
         <motion.h1
