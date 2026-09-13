@@ -5,7 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
-import { Analytics } from "@/components/analytics/analytics";
+import { Analytics } from "@vercel/analytics/next";
 import { rootMetadata } from "@/lib/seo/metadata";
 import { getOrganizationSchema, getWebSiteSchema, serializeSchema } from "@/lib/seo/schema";
 

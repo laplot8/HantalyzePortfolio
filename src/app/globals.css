@@ -415,7 +415,7 @@ img, svg { display: block; }
 }
 .contact-form textarea {
   resize: vertical;
-  min-height: 8.5rem;
+  min-height: 140px;
 }
 .contact-form select option {
   color: #0b1220;
