@@ -413,9 +413,17 @@ img, svg { display: block; }
   border-color: rgba(255, 145, 155, .9);
   box-shadow: 0 0 0 3px rgba(255, 100, 120, .22);
 }
-.contact-form textarea {
+.contact-form textarea,
+.contact-message-textarea {
   resize: vertical;
-  min-height: 140px;
+  min-height: 88px;
+}
+
+@media (max-width: 640px) {
+  .contact-form textarea,
+  .contact-message-textarea {
+    min-height: 132px;
+  }
 }
 .contact-form select option {
   color: #0b1220;
@@ -969,7 +977,7 @@ img, svg { display: block; }
 
   .contact-form textarea {
     padding: .68rem .8rem;
-    min-height: 6.8rem;
+    min-height: 88px;
   }
 
   .form-actions {

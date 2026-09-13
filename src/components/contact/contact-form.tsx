@@ -256,7 +256,8 @@ export function ContactForm() {
         <textarea
           id="contact-message"
           ref={messageRef}
-          rows={6}
+          rows={3}
+          className="contact-message-textarea"
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
           placeholder="What are you trying to build, improve, or automate?"
