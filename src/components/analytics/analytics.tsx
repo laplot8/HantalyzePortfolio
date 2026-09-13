@@ -1,55 +1,42 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
 import Script from "next/script";
-import { getConsentStatus, ConsentStatus } from "@/lib/analytics";
-import { CookieConsent } from "@/components/ui/cookie-consent";
+import { useEffect, useState } from "react";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const KEY = "hantalyze-analytics-consent";
 
 export function Analytics() {
-  const [consent, setConsent] = useState<ConsentStatus>(null);
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
-
+  const [consent, setConsent] = useState<"granted" | "denied" | null>(null);
   useEffect(() => {
-    setConsent(getConsentStatus());
-
-    const handleConsentChange = (e: Event) => {
-      const customEvent = e as CustomEvent<ConsentStatus>;
-      setConsent(customEvent.detail);
-    };
-
-    window.addEventListener("hantalyze:consent-changed", handleConsentChange);
-    return () => {
-      window.removeEventListener("hantalyze:consent-changed", handleConsentChange);
-    };
+    if (!GA_ID) return;
+    const saved = window.localStorage.getItem(KEY);
+    if (saved === "granted" || saved === "denied") setConsent(saved);
   }, []);
 
-  const shouldLoadThirdParty = Boolean(gaId && consent === "accepted");
+  if (!GA_ID) return null;
 
   return (
     <>
-      <CookieConsent />
-
-      {shouldLoadThirdParty && (
+      {consent === "granted" && (
         <>
-          <Script
-            strategy="afterInteractive"
-            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-          />
-          <Script
-            id="gtag-init"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
-              `,
-            }}
-          />
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script id="hantalyze-ga" strategy="afterInteractive">{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}', { anonymize_ip: true });
+          `}</Script>
         </>
+      )}
+      {consent === null && (
+        <div className="consent-banner" role="dialog" aria-label="Analytics preference">
+          <p>We use optional analytics to understand website performance. No advertising cookies.</p>
+          <div>
+            <button onClick={() => { localStorage.setItem(KEY, "denied"); setConsent("denied"); }}>Decline</button>
+            <button className="accept" onClick={() => { localStorage.setItem(KEY, "granted"); setConsent("granted"); }}>Allow analytics</button>
+          </div>
+        </div>
       )}
     </>
   );

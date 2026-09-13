@@ -1,48 +1,39 @@
-import React from "react";
-import "@/app/globals.css";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import { constructMetadata } from "@/lib/metadata";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Analytics } from "@/components/analytics/analytics";
-import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
+import { rootMetadata } from "@/lib/seo/metadata";
+import { getOrganizationSchema, getWebSiteSchema, serializeSchema } from "@/lib/seo/schema";
 
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
+export const metadata: Metadata = rootMetadata;
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#06101F" };
 
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500", "600"],
-});
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const rootGraphSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getOrganizationSchema(),
+      getWebSiteSchema(),
+    ],
+  };
 
-export const metadata = constructMetadata();
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
   return (
-    <html
-      lang="en"
-      className={`${sansFont.className} ${sansFont.variable} ${monoFont.variable} scroll-smooth antialiased`}
-    >
-      <body className="min-h-screen flex flex-col bg-background text-primary-text selection:bg-blue-100 selection:text-blue-950">
-        <OrganizationJsonLd />
-        <WebSiteJsonLd />
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+        <main id="main-content">{children}</main>
         <Footer />
         <Analytics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeSchema(rootGraphSchema) }}
+        />
       </body>
     </html>
   );
 }
+

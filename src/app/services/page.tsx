@@ -1,255 +1,84 @@
-import React from "react";
-import { constructMetadata } from "@/lib/metadata";
-import { servicesData } from "@/content/services";
-import { ServiceBreadcrumb } from "@/components/services/service-breadcrumb";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ServiceFAQ, FAQItem } from "@/components/services/service-faq";
-import { ServiceCTA } from "@/components/services/service-cta";
-import { RelatedWorkSection } from "@/components/services/related-work-section";
-import {
-  Globe,
-  Smartphone,
-  Cpu,
-  Bot,
-  TrendingUp,
-  ArrowRight,
-  Monitor,
-  Video,
-  ShieldCheck,
-  Zap,
-  Code2,
-} from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { services } from "@/content/services";
+import { processSteps } from "@/content/process";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { getBreadcrumbSchema, getServicesSchema, serializeSchema } from "@/lib/seo/schema";
 
-export const metadata = constructMetadata({
-  title: "Software Engineering & Digital Services",
+export const metadata: Metadata = createPageMetadata({
+  title: "Software Development Services | Web, Mobile & AI",
+  path: "/services",
   description:
-    "Explore Hantalyze's primary software engineering services: Web Development, Mobile Apps, Custom Business Software, AI & Automation, and Digital Marketing.",
+    "Explore Hantalyze software development services including web platforms, mobile apps, custom business systems, AI automation, and digital growth.",
 });
 
-const iconMap = {
-  Globe,
-  Smartphone,
-  Cpu,
-  Bot,
-  TrendingUp,
+const relatedWorkMap: Record<string, { label: string; href: string }> = {
+  "web-development": { label: "APS Web Portal Case Study", href: "/work#aps-school-college" },
+  "mobile-app-development": { label: "SmartMart Mobile Marketplace", href: "/work#smartmart" },
+  "custom-software": { label: "Pharmacy POS & Retail Systems", href: "/work#pharmacy-pos" },
+  "ai-automation": { label: "Spendexa Financial Platform", href: "/work#spendexa" },
+  "digital-growth": { label: "Selected Client Systems", href: "/work" },
 };
 
-const overviewFaqs: FAQItem[] = [
-  {
-    question: "How does Hantalyze scope and price software projects?",
-    answer:
-      "We begin with a detailed discovery phase to understand your exact operational requirements. Based on defined deliverables, we provide fixed-scope milestone pricing or dedicated sprint engagements with clear technical specifications.",
-  },
-  {
-    question: "Who owns the source code once a project is finished?",
-    answer:
-      "Codebase repository handover terms and intellectual property rights are defined clearly as part of project milestone agreements upon final payment.",
-  },
-  {
-    question: "Can Hantalyze integrate software into our existing tools?",
-    answer:
-      "Yes. We engineer REST APIs, database connectors, and third-party webhook integrations to seamlessly connect new custom applications or AI bots into your existing business software stack.",
-  },
-  {
-    question: "Do you offer post-launch technical support and maintenance?",
-    answer:
-      "Yes. We provide ongoing technical maintenance, security updates, server monitoring, and feature enhancements under structured service level agreements.",
-  },
-];
-
 export default function ServicesPage() {
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getBreadcrumbSchema([{ name: "Services", path: "/services" }]),
+      getServicesSchema(),
+    ],
+  };
+
   return (
-    <div>
-      <ServiceBreadcrumb items={[{ label: "Services", href: "/services" }]} />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeSchema(pageSchema) }}
+      />
+      <section className="page-hero page-hero-cream">
+        <div className="site-wrap page-hero-grid">
+          <div><div className="section-index">Services / 05 capabilities</div><h1>Different disciplines.<br/><em>One product mindset.</em></h1></div>
+          <p>We connect strategy, interface, engineering, data, and growth so your digital product behaves like one system instead of a stack of disconnected deliverables.</p>
+        </div>
+      </section>
 
-      {/* Hero Section */}
-      <Section variant="white" spacing="large" className="pt-10 sm:pt-14 lg:pt-18">
-        <Container>
-          <div className="max-w-3xl">
-            <Badge variant="blue" className="mb-4">
-              Full-Lifecycle Engineering
-            </Badge>
-            <h1 className="text-h1 mb-6">
-              Technology services built around your business.
-            </h1>
-            <p className="text-body-lg text-secondary-text mb-8 leading-relaxed">
-              Hantalyze designs and develops web platforms, mobile applications, custom business software, AI-powered solutions, and digital growth systems based on real operational needs.
-            </p>
-
-            <div className="flex flex-wrap gap-4 items-center">
-              <Button href="/contact" variant="primary" size="lg" className="gap-2">
-                <span>Start a Project</span>
-                <ArrowRight className="w-5 h-5" />
-              </Button>
-              <Button href="/work" variant="secondary" size="lg">
-                View Our Work
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Primary Services Grid */}
-      <Section variant="dark-navy" id="primary-services">
-        <Container>
-          <SectionHeading
-            label="Core Services"
-            title="Primary Software & Digital Offerings"
-            description="Explore our five core engineering discipline areas tailored to solve specific business workflow challenges."
-            dark
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {servicesData.map((service) => {
-              const Icon = iconMap[service.iconName];
-              return (
-                <Card
-                  key={service.slug}
-                  hoverable
-                  className="bg-white/5 border-white/10 text-white flex flex-col justify-between group"
-                >
+      <section className="chapter chapter-light service-detail-list">
+        <div className="site-wrap">
+          {services.map((service, index) => (
+            <Reveal key={service.slug}>
+              <article id={service.slug} className="service-detail">
+                <div className="service-detail-head"><span>{service.number}</span><h2>{service.title}</h2><p>{service.intro}</p></div>
+                <div className="service-detail-body">
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-6 group-hover:bg-primary-blue group-hover:text-white transition-colors duration-200">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-h3 text-xl mb-3 text-white">{service.title}</h3>
-                    <p className="text-body text-sm text-white/55 mb-6 leading-relaxed">
-                      {service.shortDescription}
-                    </p>
-
-                    <div className="space-y-2 mb-6 pt-4 border-t border-white/10">
-                      <h4 className="text-xs font-mono uppercase text-white/30 font-semibold">
-                        Key Capabilities
-                      </h4>
-                      <ul className="space-y-1.5">
-                        {service.capabilities.map((cap) => (
-                          <li
-                            key={cap.title}
-                            className="text-xs text-white/50 flex items-center gap-2"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
-                            <span>{cap.title}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                    <p className="service-description">{service.description}</p>
+                    {relatedWorkMap[service.slug] && (
+                      <div style={{ marginTop: "1.25rem" }}>
+                        <Link href={relatedWorkMap[service.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
+                          {relatedWorkMap[service.slug].label} <span>↗</span>
+                        </Link>
+                      </div>
+                    )}
                   </div>
+                  <div><div className="mini-label">What we build</div><ul>{service.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                  <div><div className="mini-label">Typical stack</div><div className="tag-cloud">{service.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+                </div>
+                {index < services.length - 1 && <div className="service-rule" />}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {service.technologies.slice(0, 3).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 text-xs font-mono bg-white/10 text-white/50 rounded"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+      <section id="process" className="chapter chapter-dark process-page-section">
+        <div className="site-wrap process-grid">
+          <Reveal><div className="section-index light">Process / No theatre</div><h2 className="section-display light">Enough process<br/>to create clarity.<br/><em>Not bureaucracy.</em></h2></Reveal>
+          <div className="process-list">{processSteps.map((step, index) => <Reveal key={step.number} delay={index * .05}><div className="process-row"><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></div></Reveal>)}</div>
+        </div>
+      </section>
 
-                    <Button
-                      href={`/services/${service.slug}`}
-                      variant="secondary"
-                      className="w-full justify-between border-white/15 text-white/70 hover:border-blue-400 hover:text-blue-400"
-                    >
-                      <span>Explore Service Details</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Supporting Capabilities (Visually Secondary) */}
-      <Section variant="white" id="supporting-capabilities">
-        <Container>
-          <SectionHeading
-            label="Additional Support"
-            title="Supporting Technical & Creative Capabilities"
-            description="Secondary technical offerings provided to complement core software engineering projects."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
-            <Card className="bg-slate-50 border-slate-200 flex items-start gap-4 p-6">
-              <div className="w-10 h-10 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0">
-                <Monitor className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-h3 text-lg mb-1">Desktop Applications</h3>
-                <p className="text-sm text-secondary-text leading-relaxed">
-                  Cross-platform desktop tool builds engineered for heavy local processing, workstation utilities, or offline business operations.
-                </p>
-              </div>
-            </Card>
-
-            <Card className="bg-slate-50 border-slate-200 flex items-start gap-4 p-6">
-              <div className="w-10 h-10 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0">
-                <Video className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-h3 text-lg mb-1">Video Editing & Creative Support</h3>
-                <p className="text-sm text-secondary-text leading-relaxed">
-                  Product demo video editing, visual walkthrough creation, and graphic asset support to assist product launches and marketing campaigns.
-                </p>
-              </div>
-            </Card>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Engagement & Delivery Model */}
-      <Section variant="soft-blue">
-        <Container>
-          <SectionHeading
-            label="How We Work"
-            title="Transparent Engagement & Delivery Models"
-            description="Choose the collaboration structure that fits your project scope, budget, and business timeline."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="bg-white">
-              <ShieldCheck className="w-8 h-8 text-primary-blue mb-4" />
-              <h3 className="text-h3 text-xl mb-2">Fixed-Scope Milestones</h3>
-              <p className="text-body text-sm text-secondary-text leading-relaxed">
-                Ideal for well-defined software projects. We lock in technical requirements, milestone deliverables, timeline, and budget.
-              </p>
-            </Card>
-
-            <Card className="bg-white">
-              <Zap className="w-8 h-8 text-primary-blue mb-4" />
-              <h3 className="text-h3 text-xl mb-2">Dedicated Engineering Sprints</h3>
-              <p className="text-body text-sm text-secondary-text leading-relaxed">
-                Flexible agile development sprints for growing web applications, mobile platforms, or evolving business software features.
-              </p>
-            </Card>
-
-            <Card className="bg-white">
-              <Code2 className="w-8 h-8 text-primary-blue mb-4" />
-              <h3 className="text-h3 text-xl mb-2">Technical Advisory & Scoping</h3>
-              <p className="text-body text-sm text-secondary-text leading-relaxed">
-                Architecture review, technical requirements definition, and database design before launching full-scale development.
-              </p>
-            </Card>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Relevant Work */}
-      <RelatedWorkSection />
-
-      {/* FAQ Section */}
-      <ServiceFAQ items={overviewFaqs} />
-
-      {/* Final CTA */}
-      <ServiceCTA />
-    </div>
+      <section className="chapter chapter-cream split-cta"><div className="site-wrap"><h2>Not sure which service your project fits into?</h2><Link href="/contact" className="primary-button">Tell us what you’re trying to solve <ArrowUpRight /></Link></div></section>
+    </>
   );
 }

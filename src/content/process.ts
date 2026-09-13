@@ -1,44 +1,6 @@
-export interface ProcessStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-export const processData: ProcessStep[] = [
-  {
-    step: "01",
-    title: "Discover",
-    description:
-      "We analyze your core business objectives, operational challenges, technical constraints, and user requirements.",
-  },
-  {
-    step: "02",
-    title: "Scope",
-    description:
-      "We define clear technical specifications, system architecture, deliverables, milestone timelines, and project scope.",
-  },
-  {
-    step: "03",
-    title: "Design",
-    description:
-      "We design intuitive wireframes, responsive UI component systems, and data flows focused on usability and efficiency.",
-  },
-  {
-    step: "04",
-    title: "Build",
-    description:
-      "We engineer clean, modular, and maintainable code following strict TypeScript standards and modern agile practices.",
-  },
-  {
-    step: "05",
-    title: "Validate",
-    description:
-      "We conduct thorough quality assurance, security testing, cross-browser verification, and performance tuning.",
-  },
-  {
-    step: "06",
-    title: "Launch & Improve",
-    description:
-      "We deploy to production infrastructure, train your team, and provide ongoing technical maintenance and iterations.",
-  },
+export const processSteps = [
+  { number: "01", title: "Understand", text: "We map the business problem, users, constraints, existing systems, and what success should actually look like." },
+  { number: "02", title: "Shape", text: "We define the product structure, critical flows, technical approach, and a scope that can be shipped without unnecessary complexity." },
+  { number: "03", title: "Build", text: "Design and engineering move together in short feedback loops, with working software reviewed continuously instead of hidden until the end." },
+  { number: "04", title: "Launch & Improve", text: "We harden the experience, verify production behavior, deploy cleanly, and leave the product ready for iteration rather than trapped in a one-off build." },
 ];

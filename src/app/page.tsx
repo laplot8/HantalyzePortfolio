@@ -1,179 +1,151 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Hero } from "@/components/home/hero";
-import { Closing, ServiceList, ProcessList, ProjectArt } from "@/components/studio";
-import { projectsData } from "@/content/projects";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { FluidOrb } from "@/components/sections/fluid-orb";
+import { Reveal, TextReveal } from "@/components/motion/reveal";
+import { projects } from "@/content/projects";
+import { services } from "@/content/services";
+import { processSteps } from "@/content/process";
+import { createPageMetadata } from "@/lib/seo/metadata";
 
-// Reusable fade-up animation on scroll
-function FadeUp({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-20px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+export const metadata: Metadata = createPageMetadata({
+  title: "Software Development Company in Pakistan | Hantalyze",
+  description:
+    "Hantalyze builds web platforms, mobile apps, custom business software, AI-enabled workflows, and digital solutions for teams in Pakistan and worldwide.",
+  path: "/",
+});
+
+const featured = projects.slice(0, 3);
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-
-      {/* 01 — About Intro */}
-      <section id="explore" className="studio-intro wrap section-space">
-        <FadeUp>
-          <span className="eyebrow">01 / A thoughtful digital partner</span>
-        </FadeUp>
-        <FadeUp delay={0.1}>
-          <div>
-            <h2>
-              Ambitious by nature.
-              <br />
-              <span className="serif">Meticulous by design.</span>
-            </h2>
-            <p>
-              Your next chapter deserves more than another template. We bring strategy, design and
-              engineering together to create digital products that feel right—and work hard.
-            </p>
-            <Link className="text-link" href="/about">
-              Meet Hantalyze <ArrowUpRight size={18} />
-            </Link>
+      <section className="hero-section">
+        <div className="hero-mesh" />
+        <div className="site-wrap hero-grid">
+          <div className="hero-copy">
+            <div className="hero-kicker"><span className="status-dot" /> Software & digital solutions · Pakistan / Worldwide</div>
+            <h1 className="hero-title" aria-label="We build software that moves business forward">
+              <TextReveal>We build software</TextReveal>
+              <TextReveal className="hero-title-accent">that moves business</TextReveal>
+              <TextReveal>forward.</TextReveal>
+            </h1>
+            <Reveal delay={0.18}>
+              <p className="hero-lead">
+                Hantalyze designs and engineers web platforms, mobile products, custom business software, and AI-enabled workflows for teams that want technology to do more than look good.
+              </p>
+              <div className="hero-actions">
+                <Link href="/contact" className="primary-button">Start a Project <ArrowUpRight /></Link>
+                <Link href="/work" className="text-button">View Our Work <span>↗</span></Link>
+              </div>
+            </Reveal>
           </div>
-        </FadeUp>
-      </section>
-
-      {/* 02 — Work */}
-      <section className="work-section section-navy section-space">
-        <div className="wrap">
-          <FadeUp>
-            <div className="section-title">
-              <div>
-                <span className="eyebrow">02 / Possibilities, made tangible</span>
-                <h2>
-                  A look at
-                  <br />
-                  <span className="serif">what&apos;s possible.</span>
-                </h2>
-              </div>
-              <div>
-                <p>
-                  Concept explorations in software, mobile and applied AI. Illustrative interfaces,
-                  not client commissions.
-                </p>
-                <Link className="text-link" href="/work">
-                  Explore the studies <ArrowUpRight size={18} />
-                </Link>
-              </div>
-            </div>
-          </FadeUp>
-          <FadeUp delay={0.15}>
-            <div className="home-projects">
-              {projectsData.slice(0, 2).map((p, i) => (
-                <Link href={`/work/${p.slug}`} className="project-entry" key={p.slug}>
-                  <ProjectArt index={i} />
-                  <div className="project-caption">
-                    <div>
-                      <span className="eyebrow">{p.category} / Concept study</span>
-                      <h3>
-                        {i === 0
-                          ? "Operations, brought together."
-                          : "Built for the world outside."}
-                      </h3>
-                    </div>
-                    <ArrowUpRight />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </FadeUp>
+          <Reveal className="hero-visual" direction="left" delay={0.1}><FluidOrb /></Reveal>
+        </div>
+        <div className="site-wrap hero-foot">
+          <div>Build · Automate · Analyze · Grow</div>
+          <a href="#studio-intro" className="scroll-link">Scroll to explore <ArrowDown /></a>
         </div>
       </section>
 
-      {/* 03 — Services */}
-      <section className="wrap section-space">
-        <FadeUp>
-          <div className="section-title">
-            <div>
-              <span className="eyebrow">03 / What we do</span>
-              <h2>
-                From first idea.
-                <br />
-                <span className="serif">To what&apos;s next.</span>
-              </h2>
-            </div>
-            <p>
-              One connected approach to your digital business. The right expertise, shaped around
-              the challenge.
-            </p>
-          </div>
-        </FadeUp>
-        <ServiceList />
+      <section id="studio-intro" className="chapter chapter-light intro-chapter">
+        <div className="site-wrap editorial-grid">
+          <Reveal><div className="section-index">01 / Hantalyze</div></Reveal>
+          <Reveal delay={0.08}>
+            <h2 className="editorial-heading">Ambitious by nature.<br/><em>Meticulous by design.</em></h2>
+            <p className="editorial-lead">We combine product thinking, engineering discipline, and a strong visual point of view to turn complex ideas into clear, useful digital products.</p>
+          </Reveal>
+        </div>
+        <div className="site-wrap principle-strip">
+          <div><span>01</span><strong>Business before buzzwords.</strong><p>Technology choices follow the problem, not the other way around.</p></div>
+          <div><span>02</span><strong>Design and engineering together.</strong><p>Interaction, architecture, and implementation evolve as one system.</p></div>
+          <div><span>03</span><strong>Built to keep moving.</strong><p>Clean foundations make future iterations easier instead of more fragile.</p></div>
+        </div>
       </section>
 
-      {/* 04 — Process / Approach */}
-      <section className="approach-section section-space">
-        <div className="wrap approach-grid">
-          <FadeUp>
-            <div>
-              <span className="eyebrow">04 / How we work</span>
-              <h2>
-                Close collaboration.
-                <br />
-                <span className="serif">Considered execution.</span>
-              </h2>
-              <p>
-                You stay close to the work. We keep the path clear—with shared priorities, visible
-                progress and honest conversations.
-              </p>
-              <Link href="/process" className="text-link">
-                Inside our process <ArrowUpRight size={18} />
+      <section className="chapter chapter-dark work-preview">
+        <div className="dark-ambient" />
+        <div className="site-wrap section-heading-row">
+          <Reveal>
+            <div className="section-index light">02 / Selected work</div>
+            <h2 className="section-display light">Real systems.<br/>Different problems.</h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <p className="section-aside light-muted">A text-led selection of products across retail, finance, real estate, mobile commerce, and institutional web.</p>
+          </Reveal>
+        </div>
+        <div className="site-wrap project-list">
+          {featured.map((project, index) => (
+            <Reveal key={project.slug} delay={index * 0.05}>
+              <Link href={`/work#${project.slug}`} className="project-row">
+                <span className="project-number">{project.number}</span>
+                <div className="project-row-main">
+                  <div className="project-meta">{project.category} · {project.year}</div>
+                  <h3>{project.shortTitle}</h3>
+                  <p>{project.summary}</p>
+                </div>
+                <div className="project-arrow"><ArrowUpRight /></div>
               </Link>
-            </div>
-          </FadeUp>
-          <ProcessList />
+            </Reveal>
+          ))}
+        </div>
+        <div className="site-wrap work-preview-footer"><Link href="/work" className="inverse-link">Explore all work <ArrowUpRight /></Link></div>
+      </section>
+
+      <section className="chapter chapter-cream services-preview">
+        <div className="site-wrap section-heading-row">
+          <Reveal><div className="section-index">03 / Capabilities</div><h2 className="section-display">From idea to<br/><em>operating system.</em></h2></Reveal>
+          <Reveal delay={0.08}><p className="section-aside">Focused services that cover the parts of a digital product that need to work together, not live in separate silos.</p></Reveal>
+        </div>
+        <div className="site-wrap service-index">
+          {services.map((service) => (
+            <Link href={`/services#${service.slug}`} key={service.slug} className="service-index-row">
+              <span>{service.number}</span><h3>{service.title}</h3><p>{service.intro}</p><ArrowUpRight />
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* 05 — Principle Band */}
-      <section className="principle-band-wrapper section-ink">
-        <div className="wrap">
-          <FadeUp>
-            <div className="principle-band">
-              <span className="eyebrow">The details make the difference</span>
-              <p>
-                Clarity. Craft. <span className="serif">Care.</span>
-              </p>
-              <span>
-                In the interface.
-                <br />
-                In the code.
-                <br />
-                In the way we work.
-              </span>
-            </div>
-          </FadeUp>
+      <section className="chapter chapter-blue process-preview">
+        <div className="site-wrap process-grid">
+          <Reveal>
+            <div className="section-index light">04 / Approach</div>
+            <h2 className="section-display light">Clear thinking.<br/>Tight loops.<br/>Working software.</h2>
+            <Link href="/services#process" className="inverse-link">How we work <ArrowUpRight /></Link>
+          </Reveal>
+          <div className="process-list">
+            {processSteps.map((step, index) => (
+              <Reveal key={step.number} delay={index * 0.05}>
+                <div className="process-row"><span>{step.number}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Closing CTA */}
-      <Closing />
+      <section className="chapter chapter-light story-preview">
+        <div className="site-wrap story-grid">
+          <Reveal>
+            <div className="section-index">05 / Built in Gujranwala</div>
+            <h2 className="section-display">Small studio.<br/><em>Serious intent.</em></h2>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="story-copy">
+              <p>Hantalyze is a founder-led software and digital solutions company based in Gujranwala, Pakistan, working remotely with clients wherever the right project takes us.</p>
+              <p>We are deliberately hands-on: the people discussing the product are close to the people designing and engineering it.</p>
+              <Link href="/about" className="text-button">Meet Hantalyze <span>↗</span></Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="closing-cta">
+        <div className="closing-liquid" />
+        <div className="site-wrap closing-grid">
+          <div><div className="section-index light">Have something worth building?</div><h2>Let’s make it<br/><em>real.</em></h2></div>
+          <Link href="/contact" className="cta-orbit" aria-label="Start a project"><span>Start a Project</span><ArrowUpRight /></Link>
+        </div>
+      </section>
     </>
   );
 }

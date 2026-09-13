@@ -1,96 +1,31 @@
-import React from "react";
-import { constructMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { ServiceBreadcrumb } from "@/components/services/service-breadcrumb";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { getBreadcrumbSchema, serializeSchema } from "@/lib/seo/schema";
 
-export const metadata = constructMetadata({
+export const metadata: Metadata = createPageMetadata({
   title: "Privacy Policy",
-  description: "Privacy policy and data governance practices at Hantalyze.",
+  path: "/privacy",
+  description: "Read the Hantalyze privacy policy and website data practices for visitors and project inquiries.",
 });
 
 export default function PrivacyPage() {
+  const pageSchema = getBreadcrumbSchema([{ name: "Privacy Policy", path: "/privacy" }]);
+
   return (
-    <div>
-      <ServiceBreadcrumb items={[{ label: "Privacy Policy", href: "/privacy" }]} />
-
-      <Section variant="white" spacing="large">
-        <Container className="max-w-3xl">
-          <h1 className="text-h1 mb-4">Privacy Policy</h1>
-          <p className="text-xs font-mono text-muted-text mb-8">
-            Last Updated: September 2026
-          </p>
-
-          <div className="space-y-6 text-body text-secondary-text leading-relaxed">
-            <p>
-              At {siteConfig.name}, we prioritize transparency, data confidentiality, and privacy. This Privacy Policy outlines how we handle information submitted through our website (<a href={siteConfig.url} className="text-primary-blue underline">{siteConfig.url}</a>).
-            </p>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              1. Information We Collect
-            </h2>
-            <p>
-              We collect information that you voluntarily provide to us when submitting a project inquiry via our contact form, email, or WhatsApp. This information may include:
-            </p>
-            <ul className="list-disc pl-6 space-y-1.5 text-sm">
-              <li>Your full name and work email address</li>
-              <li>Company or organization name (optional)</li>
-              <li>Phone number or WhatsApp handle (optional)</li>
-              <li>Service interests, timeline preferences, and project scope details</li>
-            </ul>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              2. How We Use Your Information
-            </h2>
-            <p>
-              Information provided to Hantalyze is used strictly for legitimate business communications, including:
-            </p>
-            <ul className="list-disc pl-6 space-y-1.5 text-sm">
-              <li>Evaluating and responding to your specific project inquiry</li>
-              <li>Providing technical scoping, proposals, and project communications</li>
-              <li>Delivering requested software engineering and digital services</li>
-            </ul>
-            <p className="font-semibold text-primary-text">
-              We do not sell, rent, or trade client or inquiry information to third-party advertisers or data brokers.
-            </p>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              3. Data Security & Storage
-            </h2>
-            <p>
-              We implement industry-standard administrative, technical, and physical security measures to protect submitted inquiry data against unauthorized access, disclosure, or alteration. Access to project inquiry details is restricted strictly to authorized engineering leads.
-            </p>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              4. Cookies & Analytics
-            </h2>
-            <p>
-              Our website may use essential cookies and lightweight performance analytics to monitor website speed, Core Web Vitals, and technical stability. You can control or disable cookies through your browser settings.
-            </p>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              5. Third-Party Services
-            </h2>
-            <p>
-              When you click on external links (such as WhatsApp communications or social media channels), you may be directed to third-party platforms governed by their respective privacy policies.
-            </p>
-
-            <h2 className="text-h3 text-xl font-bold text-primary-text pt-4 border-t border-slate-200">
-              6. Your Privacy Rights & Contact
-            </h2>
-            <p>
-              You have the right to request access to, correction of, or deletion of any personal contact information submitted to Hantalyze.
-            </p>
-            <p>
-              For privacy inquiries, contact us directly at:{" "}
-              <a href={`mailto:${siteConfig.email}`} className="text-primary-blue font-semibold underline">
-                {siteConfig.email}
-              </a>
-            </p>
-          </div>
-        </Container>
-      </Section>
-    </div>
+    <section className="legal-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeSchema(pageSchema) }}
+      /><div className="site-wrap legal-wrap"><div className="section-index">Legal / Privacy</div><h1>Privacy Policy</h1><p className="legal-date">Last updated: September 2026</p><div className="legal-copy">
+    <p>Hantalyze respects the privacy of people who contact us through {siteConfig.url}. This policy explains what information we collect through this website and how it is used.</p>
+    <h2>1. Information you provide</h2><p>When you send a project inquiry, you may provide your name, email address, company, service interest, budget range, timeline, and project details. Optional direct contact channels such as email or WhatsApp are governed by the privacy practices of those services.</p>
+    <h2>2. How we use it</h2><p>We use inquiry information to understand your request, reply to you, prepare project scoping or proposals, and communicate about a potential or active engagement. We do not sell inquiry information to advertisers or data brokers.</p>
+    <h2>3. Contact-form delivery</h2><p>If email delivery is configured, contact-form submissions are sent through the configured email provider. Production credentials are stored only in server-side environment variables and are not exposed to browser code.</p>
+    <h2>4. Spam and security controls</h2><p>The website uses input validation, a hidden honeypot field, and request-rate controls to reduce automated abuse. Server and hosting providers may also process standard technical logs such as IP addresses and request metadata for security and operations.</p>
+    <h2>5. Analytics and cookies</h2><p>Optional analytics are disabled unless an analytics ID is configured. When analytics are enabled, the site asks for consent before loading the analytics script. Essential browser or hosting functionality may operate without marketing cookies.</p>
+    <h2>6. Data retention and deletion</h2><p>Inquiry information is retained only as long as reasonably necessary for business communication, record keeping, security, or legal obligations. You can ask us to correct or delete information you submitted.</p>
+        <h2>7. Contact</h2><p>For privacy requests, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
+      </div></div></section>
   );
 }

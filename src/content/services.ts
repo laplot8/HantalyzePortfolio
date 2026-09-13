@@ -1,129 +1,62 @@
-import { ServiceItem } from "@/types/service";
+export type Service = {
+  slug: string;
+  number: string;
+  title: string;
+  intro: string;
+  description: string;
+  capabilities: string[];
+  technologies: string[];
+};
 
-export const servicesData: ServiceItem[] = [
+export const services: Service[] = [
   {
     slug: "web-development",
+    number: "01",
     title: "Web Development",
-    shortDescription:
-      "Modern, fast, and scalable web applications engineered to solve complex business workflow challenges.",
+    intro: "Fast, purposeful web platforms built around real business workflows.",
     description:
-      "We design and build production-grade web systems, customer platforms, and portals using modern frontend and backend architectures.",
-    iconName: "Globe",
-    featured: true,
-    capabilities: [
-      {
-        title: "Full-Stack Web Applications",
-        description: "Custom web software tailored to your specific business operations.",
-      },
-      {
-        title: "High-Performance Frontends",
-        description: "Responsive, fast interfaces using React, Next.js, and TypeScript.",
-      },
-      {
-        title: "REST & GraphQL API Integration",
-        description: "Seamless connections between your web app, database, and 3rd party services.",
-      },
-    ],
-    technologies: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "REST APIs"],
+      "From premium marketing sites to authenticated dashboards and operational portals, we design the interface, data flow, and backend as one coherent product.",
+    capabilities: ["Marketing & company websites", "Full-stack web applications", "Admin portals & dashboards", "API and third-party integrations"],
+    technologies: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS"],
   },
   {
     slug: "mobile-app-development",
+    number: "02",
     title: "Mobile App Development",
-    shortDescription:
-      "Cross-platform mobile applications for iOS and Android built for reliability and fluid user experiences.",
+    intro: "Cross-platform mobile products with native-feeling interaction and reliable engineering.",
     description:
-      "Native-feel mobile apps crafted to deliver real value to users while maintaining a single performant codebase.",
-    iconName: "Smartphone",
-    featured: true,
-    capabilities: [
-      {
-        title: "Cross-Platform Engineering",
-        description: "Efficient mobile app development targeting iOS and Android simultaneously.",
-      },
-      {
-        title: "Offline Sync & Local Storage",
-        description: "Resilient mobile workflows that function reliably regardless of network connectivity.",
-      },
-      {
-        title: "Push Notifications & Analytics",
-        description: "Engage users and track key product interactions with native device features.",
-      },
-    ],
-    technologies: ["React Native", "TypeScript", "REST APIs", "Node.js"],
+      "We build React Native applications that account for authentication, offline behavior, push notifications, data synchronization, device capabilities, and release packaging from the start.",
+    capabilities: ["React Native apps", "Offline-first flows", "Push notifications", "Android release packaging"],
+    technologies: ["React Native", "TypeScript", "Firebase", "REST APIs", "Node.js"],
   },
   {
     slug: "custom-software",
+    number: "03",
     title: "Custom Business Software",
-    shortDescription:
-      "Tailored internal tools, ERP modules, and workflow automation built around your specific operations.",
+    intro: "Software shaped around the way your business actually operates.",
     description:
-      "Eliminate manual spreadsheets and fragmented software with unified tools built specifically for how your business works.",
-    iconName: "Cpu",
-    featured: true,
-    capabilities: [
-      {
-        title: "Workflow Automation & Portals",
-        description: "Streamline team operational tasks and internal approval processes.",
-      },
-      {
-        title: "Database Architecture & Optimization",
-        description: "Secure, structured data models with SQL or MongoDB integrations.",
-      },
-      {
-        title: "System Integration & Migration",
-        description: "Connect legacy databases and cloud systems into a coherent architecture.",
-      },
-    ],
-    technologies: ["TypeScript", "Node.js", "Express", "MongoDB", "SQL", "REST APIs"],
+      "We replace fragmented spreadsheets, repetitive manual steps, and disconnected tools with focused internal systems, databases, and workflow automation.",
+    capabilities: ["POS & inventory systems", "Operational dashboards", "Role-based portals", "Database architecture"],
+    technologies: ["Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL"],
   },
   {
     slug: "ai-automation",
+    number: "04",
     title: "AI & Automation",
-    shortDescription:
-      "Practical LLM integrations, intelligent bots, and automated pipelines that save operational hours.",
+    intro: "Practical AI integrations designed to remove repetitive work, not add novelty.",
     description:
-      "Leverage artificial intelligence to automate repetitive tasks, improve response speeds, and extract value from company data.",
-    iconName: "Bot",
-    featured: true,
-    capabilities: [
-      {
-        title: "Custom AI Assistant & Chatbots",
-        description: "Context-aware AI helpers integrated into your internal channels or website.",
-      },
-      {
-        title: "Automated Data Processing",
-        description: "Extract, analyze, and structure unstructured data automatically.",
-      },
-      {
-        title: "API-driven LLM Integration",
-        description: "Seamless integration of OpenAI, Claude, or open-source LLM endpoints.",
-      },
-    ],
-    technologies: ["TypeScript", "Python", "REST APIs", "LLM Integrations", "Node.js"],
+      "We connect modern language models and automation workflows to business systems where they can reduce response time, structure information, and support teams.",
+    capabilities: ["AI assistants", "LLM API integrations", "Workflow automation", "Structured data extraction"],
+    technologies: ["OpenAI-compatible APIs", "Claude", "Python", "Node.js", "REST APIs"],
   },
   {
     slug: "digital-marketing",
-    title: "Digital Marketing & Growth",
-    shortDescription:
-      "Technical SEO, conversion optimization, and strategic digital campaigns that drive qualified business leads.",
+    number: "05",
+    title: "Digital Growth",
+    intro: "Technical foundations and focused digital execution that help strong products get discovered.",
     description:
-      "Data-driven growth strategies that bridge modern technical SEO with performance marketing to expand market reach.",
-    iconName: "TrendingUp",
-    featured: true,
-    capabilities: [
-      {
-        title: "Technical SEO & Performance",
-        description: "Optimize web architecture for maximum search engine indexability and speed.",
-      },
-      {
-        title: "Conversion Rate Optimization",
-        description: "Turn casual website visitors into qualified business inquiries.",
-      },
-      {
-        title: "Strategic Growth Campaigns",
-        description: "Targeted digital marketing structured around measurable business outcomes.",
-      },
-    ],
-    technologies: ["Technical SEO", "Analytics", "Performance Tuning", "Conversion Optimization"],
+      "We support the website with technical SEO, performance work, conversion-focused content structure, and measurable digital growth foundations.",
+    capabilities: ["Technical SEO", "On-page SEO", "Performance optimization", "Conversion-focused site structure"],
+    technologies: ["Search Console", "Analytics", "Core Web Vitals", "Structured Data"],
   },
 ];

@@ -1,5 +1,6 @@
-import { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import type { MetadataRoute } from "next";
+
+const CANONICAL_ROOT = "https://hantalyze.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,6 +9,8 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${CANONICAL_ROOT}/sitemap.xml`,
+    host: CANONICAL_ROOT,
   };
 }
+

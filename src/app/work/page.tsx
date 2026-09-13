@@ -1,63 +1,94 @@
-import React from "react";
-import { constructMetadata } from "@/lib/metadata";
-import { ServiceBreadcrumb } from "@/components/services/service-breadcrumb";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { WorkClient } from "@/components/work/work-client";
-import { ServiceCTA } from "@/components/services/service-cta";
-import { ArrowRight, FolderKanban } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { projects } from "@/content/projects";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { getBreadcrumbSchema, getWorkItemListSchema, serializeSchema } from "@/lib/seo/schema";
 
-export const metadata = constructMetadata({
-  title: "Featured Engineering Work & Case Studies",
+export const metadata: Metadata = createPageMetadata({
+  title: "Software Development Projects & Case Studies",
+  path: "/work",
   description:
-    "Explore Hantalyze's engineering case studies and software solutions built for web platforms, cross-platform mobile apps, and custom business software.",
+    "Explore selected Hantalyze software projects including mobile commerce, pharmacy POS, retail systems, financial platforms, and custom business software.",
 });
 
+const serviceMap: Record<string, { label: string; href: string }> = {
+  smartmart: { label: "Mobile App Development Service", href: "/services#mobile-app-development" },
+  "pharmacy-pos": { label: "Custom Business Software Service", href: "/services#custom-software" },
+  dukanlo: { label: "Custom Business Software Service", href: "/services#custom-software" },
+  spendexa: { label: "Full-Stack Web Development Service", href: "/services#web-development" },
+  estatesync: { label: "Custom Business Software Service", href: "/services#custom-software" },
+  "aps-school-college": { label: "Web Development Service", href: "/services#web-development" },
+};
+
 export default function WorkPage() {
+  const pageSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      getBreadcrumbSchema([{ name: "Work", path: "/work" }]),
+      getWorkItemListSchema(),
+    ],
+  };
+
   return (
-    <div>
-      <ServiceBreadcrumb items={[{ label: "Work", href: "/work" }]} />
-
-      {/* Hero Section */}
-      <Section variant="white" spacing="large" className="pt-10 sm:pt-14 lg:pt-18">
-        <Container>
-          <div className="max-w-3xl">
-            <Badge variant="blue" className="gap-1 mb-4">
-              <FolderKanban className="w-3.5 h-3.5" /> Technical Case Studies
-            </Badge>
-
-            <h1 className="text-h1 mb-6">
-              Selected work. Real engineering decisions.
-            </h1>
-
-            <p className="text-body-lg text-secondary-text mb-8 leading-relaxed">
-              Hantalyze&apos;s portfolio showcases software, mobile applications, business systems, AI solutions, and digital products built around real workflows and practical operational requirements.
-            </p>
-
-            <div className="flex flex-wrap gap-4 items-center">
-              <Button href="/contact" variant="primary" size="lg" className="gap-2">
-                <span>Discuss Your Project</span>
-                <ArrowRight className="w-5 h-5" />
-              </Button>
-              <Button href="/services" variant="secondary" size="lg">
-                Explore All Services
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Interactive Work Client Component */}
-      <WorkClient />
-
-      {/* Final CTA */}
-      <ServiceCTA
-        title="Ready to build software tailored to your business?"
-        description="Share your project requirements with our engineering team and let's map out a clear implementation scope."
-        primaryCtaText="Start Your Project"
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeSchema(pageSchema) }}
       />
-    </div>
+      <section className="page-hero page-hero-dark">
+        <div className="page-hero-glow" />
+        <div className="site-wrap page-hero-grid">
+          <div><div className="section-index light">Selected work / Text-led edition</div><h1 className="light">Products built around<br/><em>real constraints.</em></h1></div>
+          <p className="light-muted">No stock imagery, no invented client metrics, no decorative case-study theatre — just the problem, the system, and the engineering behind it.</p>
+        </div>
+      </section>
+
+      <section className="work-catalog">
+        {projects.map((project, index) => (
+          <article id={project.slug} key={project.slug} className={`work-case ${index % 3 === 1 ? "tone-cream" : index % 3 === 2 ? "tone-blue" : "tone-white"}`}>
+            <div className="site-wrap work-case-grid">
+              <Reveal className="work-case-rail">
+                <span>{project.number}</span><div>{project.category}</div><div>{project.year}</div>
+              </Reveal>
+              <Reveal className="work-case-main" delay={0.06}>
+                <h2>{project.title}</h2>
+                <p className="work-case-summary">{project.summary}</p>
+                <div className="work-case-columns">
+                  <div><div className="mini-label">The problem</div><p>{project.problem}</p></div>
+                  <div><div className="mini-label">The response</div><p>{project.solution}</p></div>
+                </div>
+                <div className="work-case-notes">
+                  <div><div className="mini-label">Selected engineering</div><ul>{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul></div>
+                  <div><div className="mini-label">Stack</div><div className="tag-cloud">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.5rem", marginTop: "1.8rem" }}>
+                  {project.liveUrl && (
+                    <a className="case-live-link" href={project.liveUrl} target="_blank" rel="noreferrer" style={{ marginTop: 0 }}>
+                      View live / release <ExternalLink />
+                    </a>
+                  )}
+                  {serviceMap[project.slug] && (
+                    <Link href={serviceMap[project.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
+                      Related: {serviceMap[project.slug].label} <span>↗</span>
+                    </Link>
+                  )}
+                </div>
+              </Reveal>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section className="chapter chapter-dark split-cta" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="site-wrap">
+          <h2 className="light">Have a project with similar engineering requirements?</h2>
+          <Link href="/contact" className="primary-button light-button">
+            Start a Project <ArrowUpRight />
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

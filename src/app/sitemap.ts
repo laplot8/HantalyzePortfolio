@@ -1,42 +1,30 @@
-﻿import { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
-import { projectsData } from "@/content/projects";
+import type { MetadataRoute } from "next";
+
+const CANONICAL_ROOT = "https://hantalyze.com";
+const LAST_MODIFIED = new Date("2026-09-13T12:00:00.000Z");
+
+interface SitemapEntry {
+  path: string;
+  priority: number;
+  changeFrequency: "weekly" | "monthly" | "yearly";
+}
+
+const entries: SitemapEntry[] = [
+  { path: "", priority: 1.0, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/work", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.url;
-  const currentDate = new Date().toISOString();
-
-  // Core static pages
-  const routes = [
-    "",
-    "/services",
-    "/services/web-development",
-    "/services/mobile-app-development",
-    "/services/custom-software",
-    "/services/ai-automation",
-    "/services/digital-marketing",
-    "/work",
-    "/about",
-    "/process",
-    "/contact",
-    "/privacy",
-    "/terms",
-  ];
-
-  const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: currentDate,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.9 : 0.7,
+  return entries.map((entry) => ({
+    url: `${CANONICAL_ROOT}${entry.path}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
-
-  // Add all public case study pages
-  const projectEntries: MetadataRoute.Sitemap = projectsData.map((project) => ({
-    url: `${baseUrl}/work/${project.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  return [...staticEntries, ...projectEntries];
 }
+

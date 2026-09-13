@@ -2,36 +2,43 @@ name: CI
 
 on:
   push:
-    branches: [ master, main ]
+    branches:
+      - main
   pull_request:
-    branches: [ master, main ]
+    branches:
+      - main
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
-    name: Lint, Typecheck & Build
+  verify:
+    name: Quality & Build Gates
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: https://hantalyze.com
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
+          cache: npm
 
-      - name: Install dependencies
+      - name: Install dependencies (clean lockfile-driven)
         run: npm ci
+
+      - name: Check TypeScript types
+        run: npm run typecheck
 
       - name: Run ESLint
         run: npm run lint
 
-      - name: Run TypeScript typecheck
-        run: npm run typecheck
-
-      - name: Run Next.js production build
+      - name: Build Next.js production bundle
         run: npm run build
