@@ -22,10 +22,11 @@ export function Footer() {
         </div>
         <div className="footer-col">
           <span className="footer-label">Connect</span>
-          <a href={siteConfig.social.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>
-          <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a>
-          <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight /></a>
-          <a href={siteConfig.social.x} target="_blank" rel="noreferrer">X <ArrowUpRight /></a>
+          <a href={siteConfig.social.facebook} target="_blank" rel="noreferrer" aria-label="Hantalyze on Facebook">Facebook <ArrowUpRight /></a>
+          <a href={siteConfig.social.instagram} target="_blank" rel="noreferrer" aria-label="Hantalyze on Instagram">Instagram <ArrowUpRight /></a>
+          <a href={siteConfig.social.linkedin} target="_blank" rel="noreferrer" aria-label="Hantalyze on LinkedIn">LinkedIn <ArrowUpRight /></a>
+          <a href={siteConfig.social.x} target="_blank" rel="noreferrer" aria-label="Hantalyze on X">X <ArrowUpRight /></a>
+          <a href={siteConfig.social.github} target="_blank" rel="noreferrer" aria-label="Hantalyze on GitHub">GitHub <ArrowUpRight /></a>
         </div>
         <div className="footer-contact">
           <span className="footer-label">New business</span>

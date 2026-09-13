@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Github, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Facebook, Github, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
@@ -36,15 +36,13 @@ export default function ContactPage() {
             <span className="connect-label">Connect</span>
             <div className="contact-socials">
               <a
-                href={siteConfig.social.x}
+                href={siteConfig.social.facebook}
                 target="_blank"
                 rel="noreferrer"
                 className="contact-social-link"
-                aria-label="Hantalyze on X"
+                aria-label="Hantalyze on Facebook"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
+                <Facebook aria-hidden="true" />
               </a>
               <a
                 href={siteConfig.social.instagram}
@@ -63,6 +61,17 @@ export default function ContactPage() {
                 aria-label="Hantalyze on LinkedIn"
               >
                 <Linkedin aria-hidden="true" />
+              </a>
+              <a
+                href={siteConfig.social.x}
+                target="_blank"
+                rel="noreferrer"
+                className="contact-social-link"
+                aria-label="Hantalyze on X"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
               </a>
               <a
                 href={siteConfig.social.github}

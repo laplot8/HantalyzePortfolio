@@ -18,7 +18,7 @@ export function getOrganizationSchema() {
     url: CANONICAL_ROOT,
     logo: {
       "@type": "ImageObject",
-      url: `${CANONICAL_ROOT}/brand/logo.png`,
+      url: `${CANONICAL_ROOT}/brand/logo-light.png`,
       caption: "Hantalyze — Software and Digital Solutions Studio",
     },
     email: siteConfig.email,
@@ -43,10 +43,11 @@ export function getOrganizationSchema() {
       "Digital Solutions",
     ],
     sameAs: [
-      siteConfig.social.github,
-      siteConfig.social.linkedin,
+      siteConfig.social.facebook,
       siteConfig.social.instagram,
+      siteConfig.social.linkedin,
       siteConfig.social.x,
+      siteConfig.social.github,
     ],
   };
 }

@@ -12,9 +12,10 @@ export const siteConfig = {
   whatsapp: "923226018180",
   location: "Gujranwala, Pakistan · Working remotely worldwide",
   social: {
-    github: "https://github.com/hantalyze-admin",
+    facebook: "https://www.facebook.com/Hantalyze/",
+    instagram: "https://www.instagram.com/hantalyze",
     linkedin: "https://www.linkedin.com/company/hantalyze",
     x: "https://x.com/hantalyze",
-    instagram: "https://www.instagram.com/hantalyze",
+    github: "https://github.com/hantalyze-admin",
   },
 };
