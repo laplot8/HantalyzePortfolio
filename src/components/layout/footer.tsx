@@ -31,7 +31,7 @@ export function Footer() {
         <div className="footer-contact">
           <span className="footer-label">New business</span>
           <a className="footer-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-          <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight /></a>
+          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight /></a>
         </div>
       </div>
       <div className="site-wrap footer-bottom">

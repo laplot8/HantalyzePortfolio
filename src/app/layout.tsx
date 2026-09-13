@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { Analytics } from "@/components/analytics/analytics";
 import { rootMetadata } from "@/lib/seo/metadata";
 import { getOrganizationSchema, getWebSiteSchema, serializeSchema } from "@/lib/seo/schema";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <FloatingWhatsApp />
         <Analytics />
         <script
           type="application/ld+json"

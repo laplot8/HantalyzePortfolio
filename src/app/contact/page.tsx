@@ -30,7 +30,7 @@ export default function ContactPage() {
           <p>You do not need a perfect specification. Give us the problem, the context, and what a good outcome would look like. We can shape the next step from there.</p>
           <div className="direct-contact">
             <a href={`mailto:${siteConfig.email}`}><Mail /> <span><small>Email</small>{siteConfig.email}</span></a>
-            <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle /> <span><small>WhatsApp</small>{siteConfig.phone}</span></a>
+            <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle /> <span><small>WhatsApp</small>{siteConfig.phone}</span></a>
           </div>
           <div className="contact-connect">
             <span className="connect-label">Connect</span>

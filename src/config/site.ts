@@ -10,6 +10,10 @@ export const siteConfig = {
   email: "hantalyze@gmail.com",
   phone: "+92 322 6018180",
   whatsapp: "923226018180",
+  whatsappMessage: "Hi Hantalyze, I'd like to discuss a project.",
+  get whatsappUrl() {
+    return `https://wa.me/${this.whatsapp}?text=${encodeURIComponent(this.whatsappMessage)}`;
+  },
   location: "Gujranwala, Pakistan · Working remotely worldwide",
   social: {
     facebook: "https://www.facebook.com/Hantalyze/",
