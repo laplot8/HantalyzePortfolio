@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Facebook, Github, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Facebook, Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import { siteConfig } from "@/config/site";
@@ -30,7 +31,7 @@ export default function ContactPage() {
           <p>You do not need a perfect specification. Give us the problem, the context, and what a good outcome would look like. We can shape the next step from there.</p>
           <div className="direct-contact">
             <a href={`mailto:${siteConfig.email}`}><Mail /> <span><small>Email</small>{siteConfig.email}</span></a>
-            <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle /> <span><small>WhatsApp</small>{siteConfig.phone}</span></a>
+            <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> <span><small>WhatsApp</small>{siteConfig.phone}</span></a>
           </div>
           <div className="contact-connect">
             <span className="connect-label">Connect</span>

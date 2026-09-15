@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbSchema, serializeSchema } from "@/lib/seo/schema";
@@ -45,10 +46,86 @@ export default function AboutPage() {
 
       <section className="chapter chapter-cream founders-section">
         <div className="site-wrap">
-          <Reveal><div className="section-index">Founders / 50 — 50</div><h2 className="section-display">Two founders.<br/><em>Shared ownership.</em></h2></Reveal>
+          <Reveal><div className="section-index">Leadership / Founders</div><h2 className="section-display">Two founders.<br/><em>Hands-on leadership.</em></h2></Reveal>
           <div className="founder-grid">
-            <Reveal><article className="founder-card"><div className="founder-initial">UA</div><div><span>Co-Founder</span><h3>Umar Azam</h3><p>Software engineering, mobile and full-stack product development, technical architecture, and product execution.</p></div></article></Reveal>
-            <Reveal delay={0.08}><article className="founder-card"><div className="founder-initial">AH</div><div><span>Co-Founder</span><h3>Abdul Hanan</h3><p>Engineering collaboration, delivery operations, product execution, and building Hantalyze as a durable software business.</p></div></article></Reveal>
+            <Reveal>
+              <article className="founder-card">
+                <div className="founder-photo-wrap">
+                  <Image
+                    src="/assets/images/founders/hantalyze-co-founder-umar-azam.png"
+                    alt="Umar Azam, Co Founder of Hantalyze"
+                    width={400}
+                    height={400}
+                    className="founder-photo"
+                    priority
+                  />
+                </div>
+                <div>
+                  <span>Co-Founder</span>
+                  <h3>Umar Azam</h3>
+                  <div className="founder-socials">
+                    <a
+                      href="https://github.com/umarazamdev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="founder-social-link"
+                      aria-label="Umar Azam on GitHub"
+                    >
+                      <Github size={18} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/umarazamdev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="founder-social-link"
+                      aria-label="Umar Azam on LinkedIn"
+                    >
+                      <Linkedin size={18} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <p>Software engineering, mobile and full-stack product development, technical architecture, and product execution.</p>
+                </div>
+              </article>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <article className="founder-card">
+                <div className="founder-photo-wrap">
+                  <Image
+                    src="/assets/images/founders/hantalyze-co-founder-abdul-hanan.png"
+                    alt="Abdul Hanan, Co Founder of Hantalyze"
+                    width={400}
+                    height={400}
+                    className="founder-photo"
+                    priority
+                  />
+                </div>
+                <div>
+                  <span>Co-Founder</span>
+                  <h3>Abdul Hanan</h3>
+                  <div className="founder-socials">
+                    <a
+                      href="https://github.com/abdul-hanandev"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="founder-social-link"
+                      aria-label="Abdul Hanan on GitHub"
+                    >
+                      <Github size={18} aria-hidden="true" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/abdul-hanandev/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="founder-social-link"
+                      aria-label="Abdul Hanan on LinkedIn"
+                    >
+                      <Linkedin size={18} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <p>Engineering collaboration, delivery operations, product execution, and building Hantalyze as a durable software business.</p>
+                </div>
+              </article>
+            </Reveal>
           </div>
         </div>
       </section>

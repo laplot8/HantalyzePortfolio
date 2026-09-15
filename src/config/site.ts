@@ -20,6 +20,6 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/hantalyze",
     linkedin: "https://www.linkedin.com/company/hantalyze",
     x: "https://x.com/hantalyze",
-    github: "https://github.com/hantalyze-admin",
+    github: "https://github.com/hantalyze",
   },
 };

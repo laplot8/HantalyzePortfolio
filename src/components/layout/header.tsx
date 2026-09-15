@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 
-const links = [
+const baseLinks = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
@@ -18,6 +18,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const darkHero = pathname === "/work" || pathname === "/contact" || pathname.startsWith("/work/");
+
+  const isHome = pathname === "/";
+  const navLinks = isHome ? baseLinks : [{ href: "/", label: "Home" }, ...baseLinks];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +48,7 @@ export function Header() {
       <div className="site-wrap header-inner">
         <Logo inverse={open || (darkHero && !scrolled)} />
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <Link key={link.href} href={link.href} className={pathname === link.href ? "active" : ""}>
               {link.label}
             </Link>
@@ -69,7 +72,7 @@ export function Header() {
         <div className="mobile-drawer-glow" />
         <div className="site-wrap mobile-drawer-inner">
           <div className="mobile-menu-label">Navigate / Hantalyze</div>
-          {links.map((link, index) => (
+          {navLinks.map((link, index) => (
             <Link href={link.href} key={link.href} tabIndex={open ? 0 : -1}>
               <span>0{index + 1}</span>{link.label}
             </Link>

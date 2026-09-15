@@ -84,7 +84,7 @@ Legacy service and process URLs redirect to anchored sections. Legacy work case-
 
 ## CI/CD & Repository Architecture
 
-- **Official GitHub Repository**: [https://github.com/hantalyze-admin/HantalyzePortfolio](https://github.com/hantalyze-admin/HantalyzePortfolio)
+- **Official GitHub Repository**: [https://github.com/hantalyze/HantalyzePortfolio](https://github.com/hantalyze/HantalyzePortfolio)
 - **Production Branch**: `main`
 - **Continuous Integration (CI)**: GitHub Actions (`.github/workflows/ci.yml`)
 - **CI Automated Quality Gates**:
@@ -92,7 +92,7 @@ Legacy service and process URLs redirect to anchored sections. Legacy work case-
   2. `npm run typecheck` (TypeScript validation)
   3. `npm run lint` (ESLint `--max-warnings=0`)
   4. `npm run build` (Next.js production static generation)
-- **Deployment**: Vercel Git Integration (connected manually by the repository owner to the official `hantalyze-admin/HantalyzePortfolio` repository on branch `main`). GitHub Actions performs CI verification only and does not deploy.
+- **Deployment**: Vercel Git Integration (connected manually by the repository owner to the official `hantalyze/HantalyzePortfolio` repository on branch `main`). GitHub Actions performs CI verification only and does not deploy.
 
 ## Deployment & Production Environment Variables
 
