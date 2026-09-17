@@ -67,8 +67,8 @@ img, svg { display: block; }
 .site-header.on-dark:not(.is-scrolled) .menu-button { color: white; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
 .mobile-drawer { position: fixed; inset: 0; z-index: 70; background: #06101f; color: white; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .36s var(--ease), visibility .36s; overflow: hidden; }
 .mobile-drawer.open { opacity: 1; visibility: visible; pointer-events: auto; }
-.mobile-drawer-glow { position: absolute; width: 34rem; height: 34rem; right: -16rem; top: -10rem; border-radius: 50%; background: radial-gradient(circle, rgba(35,183,255,.34), rgba(21,94,239,.12) 38%, transparent 70%); filter: blur(10px); }
-.mobile-drawer-inner { min-height: 100%; padding-top: calc(4.7rem + clamp(1rem, 2.5vh, 1.75rem)); padding-bottom: clamp(1.5rem, 3vh, 2.25rem); display: flex; flex-direction: column; }
+.mobile-drawer-glow { position: absolute; width: 34rem; height: 34rem; right: -16rem; top: -10rem; border-radius: 50%; background: radial-gradient(circle, rgba(35,183,255,.34), rgba(21,94,239,.12) 38%, transparent 70%); filter: blur(10px); pointer-events: none; }
+.mobile-drawer-inner { position: relative; z-index: 2; min-height: 100%; padding-top: calc(4.7rem + clamp(1rem, 2.5vh, 1.75rem)); padding-bottom: clamp(1.5rem, 3vh, 2.25rem); display: flex; flex-direction: column; }
 .mobile-menu-label { font-family: var(--font-geist-mono, ui-monospace), monospace; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem); }
 .mobile-drawer-inner > a:not(.mobile-project-link) { display: grid; grid-template-columns: 1.8rem 1fr; gap: .5rem; align-items: baseline; border-top: 1px solid rgba(255,255,255,.12); padding: clamp(0.6rem, 1.5vh, 0.85rem) 0; font-size: clamp(1.4rem, 5.8vw, 2.2rem); font-weight: 620; letter-spacing: -.035em; line-height: 1.25; }
 .mobile-drawer-inner > a span { font-size: .65rem; font-family: var(--font-geist-mono, ui-monospace), monospace; letter-spacing: .1em; color: rgba(255,255,255,.38); }
