@@ -10,7 +10,7 @@ export function Footer() {
       <div className="site-wrap footer-grid">
         <div className="footer-brand">
           <Logo inverse />
-          <p>Software and digital systems for ambitious businesses — built from Gujranwala, delivered worldwide.</p>
+          <p>Software and digital systems for ambitious businesses, built in Gujranwala and delivered worldwide.</p>
           <div className="availability"><span /> Open to selected projects</div>
         </div>
         <div className="footer-col">
