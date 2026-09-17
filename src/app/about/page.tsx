@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { NavLink } from "@/components/ui/nav-link";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbSchema, serializeSchema } from "@/lib/seo/schema";
 
@@ -135,7 +135,7 @@ export default function AboutPage() {
         <div className="site-wrap principle-list">{principles.map(([n,t,d], i) => <Reveal key={n} delay={i*.04}><div className="principle-row"><span>{n}</span><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div>
       </section>
 
-      <section className="chapter chapter-blue about-location"><div className="site-wrap story-grid"><Reveal><div className="section-index light">Gujranwala / Remote</div><h2 className="section-display light">Built here.<br/>Available <em style={{ color: "#000" }}>everywhere.</em></h2></Reveal><Reveal delay={.08}><div className="story-copy light-copy"><p style={{ color: "#000" }}>Our home base is Gujranwala, Punjab. Our delivery model is remote-first, which means the quality of collaboration is built around clear written communication, working previews, source control, and regular review.</p><Link href="/contact" className="inverse-link">Start a conversation <ArrowUpRight /></Link></div></Reveal></div></section>
+      <section className="chapter chapter-blue about-location"><div className="site-wrap story-grid"><Reveal><div className="section-index light">Gujranwala / Remote</div><h2 className="section-display light">Built here.<br/>Available <em style={{ color: "#000" }}>everywhere.</em></h2></Reveal><Reveal delay={.08}><div className="story-copy light-copy"><p style={{ color: "#000" }}>Our home base is Gujranwala, Punjab. Our delivery model is remote-first, which means the quality of collaboration is built around clear written communication, working previews, source control, and regular review.</p><NavLink href="/contact" className="inverse-link">Start a conversation <ArrowUpRight /></NavLink></div></Reveal></div></section>
     </>
   );
 }

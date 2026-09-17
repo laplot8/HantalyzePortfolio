@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { NavLink } from "@/components/ui/nav-link";
 
 const baseLinks = [
   { href: "/work", label: "Work" },
@@ -17,7 +17,8 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const darkHero = pathname === "/work" || pathname === "/contact" || pathname.startsWith("/work/");
+  const lightPages = ["/", "/about", "/services", "/privacy", "/terms"];
+  const darkHero = !lightPages.includes(pathname);
 
   const isHome = pathname === "/";
   const navLinks = isHome ? baseLinks : [{ href: "/", label: "Home" }, ...baseLinks];
@@ -43,20 +44,22 @@ export function Header() {
     };
   }, [open]);
 
+  const closeMenu = () => setOpen(false);
+
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""} ${open ? "menu-open" : ""} ${darkHero && !scrolled ? "on-dark" : ""}`}>
       <div className="site-wrap header-inner">
-        <Logo inverse={open || (darkHero && !scrolled)} />
+        <Logo inverse={open || (darkHero && !scrolled)} onNavigate={closeMenu} />
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className={pathname === link.href ? "active" : ""}>
+            <NavLink key={link.href} href={link.href}>
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
-        <Link href="/contact" className="header-cta">
+        <NavLink href="/contact" className="header-cta">
           Start a Project <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
+        </NavLink>
         <button
           className="menu-button"
           type="button"
@@ -73,13 +76,13 @@ export function Header() {
         <div className="site-wrap mobile-drawer-inner">
           <div className="mobile-menu-label">Navigate / Hantalyze</div>
           {navLinks.map((link, index) => (
-            <Link href={link.href} key={link.href} tabIndex={open ? 0 : -1}>
+            <NavLink href={link.href} key={link.href} tabIndex={open ? 0 : -1} onNavigate={closeMenu}>
               <span>0{index + 1}</span>{link.label}
-            </Link>
+            </NavLink>
           ))}
-          <Link href="/contact" className="mobile-project-link" tabIndex={open ? 0 : -1}>
+          <NavLink href="/contact" className="mobile-project-link" tabIndex={open ? 0 : -1} onNavigate={closeMenu}>
             Start a Project <ArrowUpRight />
-          </Link>
+          </NavLink>
         </div>
       </div>
     </header>

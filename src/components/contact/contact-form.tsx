@@ -132,6 +132,8 @@ export function ContactForm() {
           </label>
           <input
             id="contact-name"
+            name="name"
+            type="text"
             ref={nameRef}
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
@@ -155,8 +157,10 @@ export function ContactForm() {
           </label>
           <input
             id="contact-email"
-            ref={emailRef}
+            name="email"
             type="email"
+            inputMode="email"
+            ref={emailRef}
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
             autoComplete="email"
@@ -180,6 +184,8 @@ export function ContactForm() {
           </label>
           <input
             id="contact-company"
+            name="company"
+            type="text"
             value={form.company}
             onChange={(e) => update("company", e.target.value)}
             autoComplete="organization"
@@ -255,6 +261,7 @@ export function ContactForm() {
         </label>
         <textarea
           id="contact-message"
+          name="message"
           ref={messageRef}
           rows={3}
           className="contact-message-textarea"
@@ -275,13 +282,14 @@ export function ContactForm() {
 
       <label className="honeypot" aria-hidden="true">
         Website
-        <input tabIndex={-1} autoComplete="off" value={form.website_hp} onChange={(e) => update("website_hp", e.target.value)} />
+        <input tabIndex={-1} name="website_hp" autoComplete="off" value={form.website_hp} onChange={(e) => update("website_hp", e.target.value)} />
       </label>
 
       <div className="consent-field">
         <label className="consent-row" htmlFor="contact-consent">
           <input
             id="contact-consent"
+            name="consent"
             ref={consentRef}
             type="checkbox"
             checked={form.consent}

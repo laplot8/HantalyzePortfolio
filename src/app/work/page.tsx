@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { NavLink } from "@/components/ui/nav-link";
 import { projects } from "@/content/projects";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbSchema, getWorkItemListSchema, serializeSchema } from "@/lib/seo/schema";
@@ -70,9 +70,9 @@ export default function WorkPage() {
                     </a>
                   )}
                   {serviceMap[project.slug] && (
-                    <Link href={serviceMap[project.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
+                    <NavLink href={serviceMap[project.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
                       Related: {serviceMap[project.slug].label} <span>↗</span>
-                    </Link>
+                    </NavLink>
                   )}
                 </div>
               </Reveal>
@@ -84,9 +84,9 @@ export default function WorkPage() {
       <section className="chapter chapter-dark split-cta" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <div className="site-wrap">
           <h2 className="light">Have a project with similar engineering requirements?</h2>
-          <Link href="/contact" className="primary-button light-button">
+          <NavLink href="/contact" className="primary-button light-button">
             Start a Project <ArrowUpRight />
-          </Link>
+          </NavLink>
         </div>
       </section>
     </>

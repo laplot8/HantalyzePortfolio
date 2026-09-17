@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { NavLink } from "@/components/ui/nav-link";
 import { siteConfig } from "@/config/site";
 
 export function Footer() {
@@ -15,10 +15,10 @@ export function Footer() {
         </div>
         <div className="footer-col">
           <span className="footer-label">Navigate</span>
-          <Link href="/work">Work</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
+          <NavLink href="/work">Work</NavLink>
+          <NavLink href="/services">Services</NavLink>
+          <NavLink href="/about">About</NavLink>
+          <NavLink href="/contact">Contact</NavLink>
         </div>
         <div className="footer-col">
           <span className="footer-label">Connect</span>
@@ -31,13 +31,13 @@ export function Footer() {
         <div className="footer-contact">
           <span className="footer-label">New business</span>
           <a className="footer-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-          <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight /></a>
+          <a href={siteConfig.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight /></a>
         </div>
       </div>
       <div className="site-wrap footer-bottom">
         <span>© {new Date().getFullYear()} Hantalyze</span>
         <span>{siteConfig.location}</span>
-        <span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span>
+        <span><NavLink href="/privacy">Privacy</NavLink> · <NavLink href="/terms">Terms</NavLink></span>
       </div>
     </footer>
   );

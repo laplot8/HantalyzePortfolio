@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FluidOrb } from "@/components/sections/fluid-orb";
 import { Reveal, TextReveal } from "@/components/motion/reveal";
+import { NavLink } from "@/components/ui/nav-link";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { processSteps } from "@/content/process";
@@ -35,8 +35,8 @@ export default function HomePage() {
                 Hantalyze designs and engineers web platforms, mobile products, custom business software, and AI-enabled workflows for teams that want technology to do more than look good.
               </p>
               <div className="hero-actions">
-                <Link href="/contact" className="primary-button">Start a Project <ArrowUpRight /></Link>
-                <Link href="/work" className="text-button">View Our Work <span>↗</span></Link>
+                <NavLink href="/contact" className="primary-button">Start a Project <ArrowUpRight /></NavLink>
+                <NavLink href="/work" className="text-button">View Our Work <span>↗</span></NavLink>
               </div>
             </Reveal>
           </div>
@@ -77,7 +77,7 @@ export default function HomePage() {
         <div className="site-wrap project-list">
           {featured.map((project, index) => (
             <Reveal key={project.slug} delay={index * 0.05}>
-              <Link href={`/work#${project.slug}`} className="project-row">
+              <NavLink href={`/work#${project.slug}`} className="project-row">
                 <span className="project-number">{project.number}</span>
                 <div className="project-row-main">
                   <div className="project-meta">{project.category} · {project.year}</div>
@@ -85,11 +85,11 @@ export default function HomePage() {
                   <p>{project.summary}</p>
                 </div>
                 <div className="project-arrow"><ArrowUpRight /></div>
-              </Link>
+              </NavLink>
             </Reveal>
           ))}
         </div>
-        <div className="site-wrap work-preview-footer"><Link href="/work" className="inverse-link">Explore all work <ArrowUpRight /></Link></div>
+        <div className="site-wrap work-preview-footer"><NavLink href="/work" className="inverse-link">Explore all work <ArrowUpRight /></NavLink></div>
       </section>
 
       <section className="chapter chapter-cream services-preview">
@@ -99,9 +99,9 @@ export default function HomePage() {
         </div>
         <div className="site-wrap service-index">
           {services.map((service) => (
-            <Link href={`/services#${service.slug}`} key={service.slug} className="service-index-row">
+            <NavLink href={`/services#${service.slug}`} key={service.slug} className="service-index-row">
               <span>{service.number}</span><h3>{service.title}</h3><p>{service.intro}</p><ArrowUpRight />
-            </Link>
+            </NavLink>
           ))}
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function HomePage() {
           <Reveal>
             <div className="section-index light">04 / Approach</div>
             <h2 className="section-display light">Clear thinking.<br/>Tight loops.<br/>Working software.</h2>
-            <Link href="/services#process" className="inverse-link">How we work <ArrowUpRight /></Link>
+            <NavLink href="/services#process" className="inverse-link">How we work <ArrowUpRight /></NavLink>
           </Reveal>
           <div className="process-list">
             {processSteps.map((step, index) => (
@@ -133,7 +133,7 @@ export default function HomePage() {
             <div className="story-copy">
               <p>Hantalyze is a founder-led software and digital solutions company based in Gujranwala, Pakistan, working remotely with clients wherever the right project takes us.</p>
               <p>We are deliberately hands-on: the people discussing the product are close to the people designing and engineering it.</p>
-              <Link href="/about" className="text-button">Meet Hantalyze <span>↗</span></Link>
+              <NavLink href="/about" className="text-button">Meet Hantalyze <span>↗</span></NavLink>
             </div>
           </Reveal>
         </div>
@@ -143,7 +143,7 @@ export default function HomePage() {
         <div className="closing-liquid" />
         <div className="site-wrap closing-grid">
           <div><div className="section-index light">Have something worth building?</div><h2>Let’s make it<br/><em>real.</em></h2></div>
-          <Link href="/contact" className="cta-orbit" aria-label="Start a project"><span>Start a Project</span><ArrowUpRight /></Link>
+          <NavLink href="/contact" className="cta-orbit" aria-label="Start a project"><span>Start a Project</span><ArrowUpRight /></NavLink>
         </div>
       </section>
     </>

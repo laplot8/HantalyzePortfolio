@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
+import { NavLink } from "@/components/ui/nav-link";
 import { services } from "@/content/services";
 import { processSteps } from "@/content/process";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -55,9 +55,9 @@ export default function ServicesPage() {
                     <p className="service-description">{service.description}</p>
                     {relatedWorkMap[service.slug] && (
                       <div style={{ marginTop: "1.25rem" }}>
-                        <Link href={relatedWorkMap[service.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
+                        <NavLink href={relatedWorkMap[service.slug].href} className="text-button" style={{ fontSize: "0.85rem" }}>
                           {relatedWorkMap[service.slug].label} <span>↗</span>
-                        </Link>
+                        </NavLink>
                       </div>
                     )}
                   </div>
@@ -78,7 +78,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="chapter chapter-cream split-cta"><div className="site-wrap"><h2>Not sure which service your project fits into?</h2><Link href="/contact" className="primary-button">Tell us what you’re trying to solve <ArrowUpRight /></Link></div></section>
+      <section className="chapter chapter-cream split-cta"><div className="site-wrap"><h2>Not sure which service your project fits into?</h2><NavLink href="/contact" className="primary-button">Tell us what you’re trying to solve <ArrowUpRight /></NavLink></div></section>
     </>
   );
 }

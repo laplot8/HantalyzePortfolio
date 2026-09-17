@@ -37,9 +37,9 @@ export function createPageMetadata({
   
   // Natural commercial titles without repetitive brand stuffing
   const pageTitle = title || (isHome ? "Software Development Company in Pakistan | Hantalyze" : siteConfig.name);
-  const hasBrandSuffix = pageTitle.endsWith(`| ${siteConfig.name}`) || pageTitle.endsWith(`— ${siteConfig.name}`);
-  const resolvedTitle = isHome || hasBrandSuffix ? { absolute: pageTitle } : pageTitle;
-  const ogTitle = hasBrandSuffix ? pageTitle : `${pageTitle} | ${siteConfig.name}`;
+  const containsBrand = pageTitle.includes(siteConfig.name);
+  const resolvedTitle = isHome || containsBrand ? { absolute: pageTitle } : pageTitle;
+  const ogTitle = containsBrand ? pageTitle : `${pageTitle} | ${siteConfig.name}`;
 
   return {
     title: resolvedTitle,
