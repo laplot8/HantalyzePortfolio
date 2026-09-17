@@ -83,7 +83,7 @@ export default function AboutPage() {
                       <Linkedin size={18} aria-hidden="true" />
                     </a>
                   </div>
-                  <p>Software engineering, mobile and full-stack product development, technical architecture, and product execution.</p>
+                  <p>As Co Founder of Hantalyze, Umar Azam leads product development, software engineering, mobile and full stack development, technical architecture, and product execution at Hantalyze.</p>
                 </div>
               </article>
             </Reveal>
@@ -122,7 +122,7 @@ export default function AboutPage() {
                       <Linkedin size={18} aria-hidden="true" />
                     </a>
                   </div>
-                  <p>Engineering collaboration, delivery operations, product execution, and building Hantalyze as a durable software business.</p>
+                  <p>As Co Founder of Hantalyze, Abdul Hanan focuses on software engineering, technical collaboration, product execution, delivery operations, and building scalable digital solutions at Hantalyze.</p>
                 </div>
               </article>
             </Reveal>
